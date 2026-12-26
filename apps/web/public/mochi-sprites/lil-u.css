@@ -1,0 +1,127 @@
+/* Lil U fixed equal-frame CSS sprite example */
+.lil-u {
+  width:128px;
+  height:128px;
+  background-repeat:no-repeat;
+  image-rendering:auto;
+}
+
+.lil-u-idle {
+  background-image:url('./idle/idle_strip.png');
+  background-size:1152px 128px;
+  animation:lil-u-idle 1503ms steps(9) infinite;
+}
+@keyframes lil-u-idle {
+  from { background-position:0 0; }
+  to { background-position:-1152px 0; }
+}
+
+.lil-u-blink {
+  background-image:url('./blink/blink_strip.png');
+  background-size:1152px 128px;
+  animation:lil-u-blink 1125ms steps(9) infinite;
+}
+@keyframes lil-u-blink {
+  from { background-position:0 0; }
+  to { background-position:-1152px 0; }
+}
+
+.lil-u-hop {
+  background-image:url('./hop/hop_strip.png');
+  background-size:1024px 128px;
+  animation:lil-u-hop 1000ms steps(8) infinite;
+}
+@keyframes lil-u-hop {
+  from { background-position:0 0; }
+  to { background-position:-1024px 0; }
+}
+
+.lil-u-loading {
+  background-image:url('./loading/loading_strip.png');
+  background-size:1152px 128px;
+  animation:lil-u-loading 900ms steps(9) infinite;
+}
+@keyframes lil-u-loading {
+  from { background-position:0 0; }
+  to { background-position:-1152px 0; }
+}
+
+.lil-u-working {
+  background-image:url('./working/working_strip.png');
+  background-size:640px 128px;
+  animation:lil-u-working 835ms steps(5) infinite;
+}
+@keyframes lil-u-working {
+  from { background-position:0 0; }
+  to { background-position:-640px 0; }
+}
+
+.lil-u-tool_use {
+  background-image:url('./tool_use/tool_use_strip.png');
+  background-size:640px 128px;
+  animation:lil-u-tool_use 715ms steps(5) infinite;
+}
+@keyframes lil-u-tool_use {
+  from { background-position:0 0; }
+  to { background-position:-640px 0; }
+}
+
+.lil-u-done {
+  background-image:url('./done/done_strip.png');
+  background-size:512px 128px;
+  animation:lil-u-done 668ms steps(4) infinite;
+}
+@keyframes lil-u-done {
+  from { background-position:0 0; }
+  to { background-position:-512px 0; }
+}
+
+.lil-u-error {
+  background-image:url('./error/error_strip.png');
+  background-size:512px 128px;
+  animation:lil-u-error 800ms steps(4) infinite;
+}
+@keyframes lil-u-error {
+  from { background-position:0 0; }
+  to { background-position:-512px 0; }
+}
+
+.lil-u-sleep {
+  background-image:url('./sleep/sleep_strip.png');
+  background-size:512px 128px;
+  animation:lil-u-sleep 1000ms steps(4) infinite;
+}
+@keyframes lil-u-sleep {
+  from { background-position:0 0; }
+  to { background-position:-512px 0; }
+}
+
+.lil-u-wave {
+  background-image:url('./wave/wave_strip.png');
+  background-size:512px 128px;
+  animation:lil-u-wave 668ms steps(4) infinite;
+}
+@keyframes lil-u-wave {
+  from { background-position:0 0; }
+  to { background-position:-512px 0; }
+}
+
+.lil-u-excited {
+  background-image:url('./excited/excited_strip.png');
+  background-size:512px 128px;
+  animation:lil-u-excited 572ms steps(4) infinite;
+}
+@keyframes lil-u-excited {
+  from { background-position:0 0; }
+  to { background-position:-512px 0; }
+}
+
+.lil-u-recover {
+  background-image:url('./recover/recover_strip.png');
+  background-size:512px 128px;
+  animation:lil-u-recover 800ms steps(4) infinite;
+}
+@keyframes lil-u-recover {
+  from { background-position:0 0; }
+  to { background-position:-512px 0; }
+}

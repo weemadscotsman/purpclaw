@@ -82,6 +82,11 @@ export interface CanonicalUsage {
   totalTokens?: number;
   estimatedCostUsd?: number;
   observedCostUsd?: number;
+  // Extension (2026-08-27, PURPCLAW_REPLY_STATUS_SPEC Phase 1):
+  // Anthropic prompt-cache hits, OpenAI/Anthropic extended-thinking tokens.
+  // Optional; older providers keep emitting without these.
+  cachedTokens?: number;
+  reasoningTokens?: number;
 }
 
 export interface ProviderAdapter {

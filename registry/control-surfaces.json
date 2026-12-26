@@ -1,0 +1,89 @@
+{
+  "$schema": "PURPCLAW_INTEGRATION_MANIFEST.md#3-control-surface-registry",
+  "_comment": "Registry of control surfaces per application. Order = priority. MCP is always the LAST fallback. Edit deliberately — these decisions are the organism's control topology.",
+  "node": {
+    "priority": [
+      "node_cli"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "python": {
+    "priority": [
+      "python_cli"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "git": {
+    "priority": [
+      "git_cli"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "npm": {
+    "priority": [
+      "npm_cli"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "pm2": {
+    "priority": [
+      "pm2_cli",
+      "purpclaw_pm2_driver"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "nextjs": {
+    "priority": [
+      "next_cli",
+      "purpclaw_nextjs_driver"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "markdown": {
+    "priority": [
+      "filesystem"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "filesystem": {
+    "priority": [
+      "filesystem"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "shell": {
+    "priority": [
+      "shell_executor"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "browser": {
+    "_comment": "Native Playwright surface. The priority entry is the DRIVER MODULE BASENAME, not the driver id: lib/control/router/control-router.js::_loadDriver resolves a surface to lib/control/drivers/<surface>.js, so the name here must be 'browser' and NOT 'browser_native' (no drivers/browser_native.js exists). The driver instance it loads self-identifies as id 'browser_native' / application 'browser' / surface NATIVE_API. MCP is not listed: browser control has no MCP fallback surface, so the next_on_capability_or_transport_failure policy has no second hop to walk.",
+    "priority": [
+      "browser"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "telegram": {
+    "priority": [
+      "telegram_bot_api",
+      "telegram_mcp"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  },
+  "_discovered_uninstalled": {
+    "_comment": "Applications the codebase references but for which no driver is yet installed. Do NOT add to 'priority' until a real driver exists — fabricating drivers is a violation of the manifest.",
+    "unreal": "Referenced in lib/ — needs driver when first project requires it",
+    "blender": "Referenced in lib/ — needs driver when first project requires it",
+    "ffmpeg": "Referenced in lib/tools — needs driver when first project requires it",
+    "docker": "Referenced in scripts/ — needs driver when first project requires it",
+    "database": "Generic category — needs specific driver per engine (sqlite, postgres, mongo)"
+  },
+  "repo": {
+    "description": "Repo Judge — READ_ONLY evidence-based completion verdicts over a directory tree",
+    "priority": [
+      "repo_judge"
+    ],
+    "fallback_policy": "next_on_capability_or_transport_failure"
+  }
+}

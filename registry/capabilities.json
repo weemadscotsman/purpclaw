@@ -1,0 +1,1340 @@
+{
+  "$schema_version": "1.0",
+  "schema_ref": "PURPCLAW_DRIVER_CONSOLIDATION_PACKAGE/templates/capability-record.schema.json",
+  "generated_at": "2026-08-20",
+  "source": "Reconstructed from lib/control/drivers/*.js manifests + lib/intent-router.js INTENT_CORPUS",
+  "summary": {
+    "total_capabilities": 68,
+    "domains": [
+      "application",
+      "audio",
+      "browser",
+      "clipboard",
+      "device.bluetooth",
+      "device.wifi",
+      "display",
+      "filesystem",
+      "git",
+      "input.keyboard",
+      "input.mouse",
+      "node",
+      "power",
+      "process",
+      "python",
+      "screen",
+      "service",
+      "system.network",
+      "system.registry",
+      "system.shell",
+      "system.tasks",
+      "ui.automation",
+      "window"
+    ],
+    "capabilities_per_domain": {
+      "filesystem": 8,
+      "git": 9,
+      "node": 3,
+      "python": 3,
+      "input.mouse": 6,
+      "input.keyboard": 2,
+      "screen": 2,
+      "window": 4,
+      "process": 3,
+      "clipboard": 2,
+      "audio": 3,
+      "device.bluetooth": 2,
+      "device.wifi": 2,
+      "power": 3,
+      "display": 1,
+      "application": 1,
+      "browser": 7,
+      "service": 2,
+      "system.network": 1,
+      "system.registry": 1,
+      "system.shell": 1,
+      "system.tasks": 1,
+      "ui.automation": 1
+    },
+    "drivers_referenced": [
+      "browser_native",
+      "filesystem_native",
+      "git_native",
+      "node_native",
+      "python_native",
+      "windows_pc_native"
+    ],
+    "backend_gaps": [
+      "display.set_brightness",
+      "service.restart"
+    ],
+    "aliases_count": 17,
+    "browser_domain_truth": {
+      "_comment": "The 7 browser capabilities are driver-BACKED and individually live-verified; they were not reachable through the control-surface router until 2026-09-30. Recorded here because a capability record that names an eligible_driver is a claim about reachability, not about code existence.",
+      "driver": "browser_native (lib/control/drivers/browser.js, class BrowserDriver, surface NATIVE_API, priority 650)",
+      "driver_health": "HEALTHY, applicationFound true, playwright 1.60.0 resolved, 7/7 capabilities returned by driver.capabilities()",
+      "was_unreachable_because": "registry/control-surfaces.json carried no 'browser' key, so ControlSurfaceRouter#select('browser') threw 'No control-surface config for application: browser' even though _isHealthy('browser') already returned true. The driver was loaded and healthy; only the registry entry was missing.",
+      "corrected": "2026-09-30 — control-surfaces.json now declares browser with priority ['browser'] (driver module basename, not the driver id 'browser_native'). select('browser') returns 'browser'.",
+      "no_mcp_fallback": "browser declares no MCP surface, so fallback_capabilities is genuinely empty for this domain and a transport failure has no second hop.",
+      "affinity_gate_status": "NOT ENFORCED. lib/babysitter/browser-memory.js exports checkAffinity() and enforceAffinity(), but neither has any consumer repo-wide; no browser tool validates a caller-supplied browserId before acting. Treat browser session identity as reported, not enforced."
+    }
+  },
+  "aliases": {
+    "bluetooth.off": "device.bluetooth.disable",
+    "bluetooth.on": "device.bluetooth.enable",
+    "wifi.off": "device.wifi.disable",
+    "wifi.on": "device.wifi.enable",
+    "mute": "audio.mute",
+    "unmute": "audio.unmute",
+    "volume": "audio.set_volume",
+    "brightness": "display.set_brightness",
+    "sleep": "power.sleep",
+    "shutdown": "power.shutdown",
+    "lock": "power.lock",
+    "windows": "window.list",
+    "processes": "process.list",
+    "clipboard": "clipboard.read",
+    "folder.open": "filesystem.open_folder",
+    "core.restart": "service.restart",
+    "browser.play_first": "browser.play_first_result"
+  },
+  "domains_index": {
+    "filesystem": [
+      "filesystem.read",
+      "filesystem.write",
+      "filesystem.list",
+      "filesystem.stat",
+      "filesystem.mkdir",
+      "filesystem.unlink",
+      "filesystem.exists",
+      "filesystem.open_folder"
+    ],
+    "git": [
+      "git.status",
+      "git.diff",
+      "git.log",
+      "git.add",
+      "git.commit",
+      "git.branch",
+      "git.checkout",
+      "git.rev_parse",
+      "git.worktree.create"
+    ],
+    "node": [
+      "node.run_script",
+      "node.check_syntax",
+      "node.version"
+    ],
+    "python": [
+      "python.run_script",
+      "python.check_syntax",
+      "python.version"
+    ],
+    "input.mouse": [
+      "mouse.click",
+      "mouse.double_click",
+      "mouse.right_click",
+      "mouse.move",
+      "mouse.scroll",
+      "mouse.drag"
+    ],
+    "input.keyboard": [
+      "keyboard.type",
+      "keyboard.shortcut"
+    ],
+    "screen": [
+      "screen.capture",
+      "screen.identify_focused"
+    ],
+    "window": [
+      "window.list",
+      "window.focus",
+      "window.close_focused",
+      "window.minimize_focused"
+    ],
+    "process": [
+      "process.list",
+      "process.kill_by_name",
+      "process.kill_by_pid"
+    ],
+    "clipboard": [
+      "clipboard.read",
+      "clipboard.write"
+    ],
+    "audio": [
+      "audio.mute",
+      "audio.unmute",
+      "audio.set_volume"
+    ],
+    "device.bluetooth": [
+      "device.bluetooth.enable",
+      "device.bluetooth.disable"
+    ],
+    "device.wifi": [
+      "device.wifi.enable",
+      "device.wifi.disable"
+    ],
+    "power": [
+      "power.sleep",
+      "power.shutdown",
+      "power.lock"
+    ],
+    "display": [
+      "display.set_brightness"
+    ],
+    "browser": [
+      "browser.open",
+      "browser.observe",
+      "browser.click",
+      "browser.type",
+      "browser.play",
+      "browser.tabs",
+      "browser.play_first_result"
+    ],
+    "service": [
+      "service.restart",
+      "service.list"
+    ],
+    "system.network": [
+      "system.network.inspect"
+    ],
+    "system.registry": [
+      "system.registry.get_value"
+    ],
+    "system.shell": [
+      "system.shell.get_association"
+    ],
+    "system.tasks": [
+      "system.tasks.list"
+    ],
+    "ui.automation": [
+      "ui.automation.inspect_focused"
+    ],
+    "application": [
+      "app.launch"
+    ]
+  },
+  "capabilities": [
+    {
+      "capability_id": "filesystem.read",
+      "domain": "filesystem",
+      "action": "read",
+      "description": "Read a file's contents",
+      "eligible_drivers": [
+        "filesystem_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "file system state changed for read"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "filesystem.write",
+      "domain": "filesystem",
+      "action": "write",
+      "description": "Write content to a file (overwrites)",
+      "eligible_drivers": [
+        "filesystem_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "file system state changed for write"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "filesystem.list",
+      "domain": "filesystem",
+      "action": "list",
+      "description": "List directory entries",
+      "eligible_drivers": [
+        "filesystem_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "file system state changed for list"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "filesystem.stat",
+      "domain": "filesystem",
+      "action": "stat",
+      "description": "Get file/directory metadata (size, mtime, type)",
+      "eligible_drivers": [
+        "filesystem_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "file system state changed for stat"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "filesystem.mkdir",
+      "domain": "filesystem",
+      "action": "mkdir",
+      "description": "Create a directory (recursive)",
+      "eligible_drivers": [
+        "filesystem_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "file system state changed for mkdir"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "filesystem.unlink",
+      "domain": "filesystem",
+      "action": "unlink",
+      "description": "Delete a file",
+      "eligible_drivers": [
+        "filesystem_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "file system state changed for unlink"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "filesystem.exists",
+      "domain": "filesystem",
+      "action": "exists",
+      "description": "Check whether a path exists",
+      "eligible_drivers": [
+        "filesystem_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "file system state changed for exists"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "filesystem.open_folder",
+      "domain": "filesystem",
+      "action": "open_folder",
+      "description": "Open a folder in the native Windows file manager",
+      "arguments": {
+        "path": "absolute or workspace-relative folder path"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "folder is visible in the native file manager"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "git.status",
+      "domain": "git",
+      "action": "status",
+      "description": "Check working tree status",
+      "eligible_drivers": [
+        "git_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "git status reflected"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "git.diff",
+      "domain": "git",
+      "action": "diff",
+      "description": "Show changes between commits/working tree",
+      "eligible_drivers": [
+        "git_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "git diff reflected"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "git.log",
+      "domain": "git",
+      "action": "log",
+      "description": "Show commit history",
+      "eligible_drivers": [
+        "git_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "git log reflected"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "git.add",
+      "domain": "git",
+      "action": "add",
+      "description": "Stage changes",
+      "eligible_drivers": [
+        "git_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "git add reflected"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "git.commit",
+      "domain": "git",
+      "action": "commit",
+      "description": "Create a commit",
+      "eligible_drivers": [
+        "git_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "git commit reflected"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "git.branch",
+      "domain": "git",
+      "action": "branch",
+      "description": "List or create branches",
+      "eligible_drivers": [
+        "git_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "git branch reflected"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "git.checkout",
+      "domain": "git",
+      "action": "checkout",
+      "description": "Switch branches or restore files",
+      "eligible_drivers": [
+        "git_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "git checkout reflected"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "git.rev_parse",
+      "domain": "git",
+      "action": "rev_parse",
+      "description": "Resolve refs to commit SHAs",
+      "eligible_drivers": [
+        "git_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "git rev_parse reflected"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "git.worktree.create",
+      "domain": "git",
+      "action": "create",
+      "description": "Create a git worktree (sandbox isolation)",
+      "eligible_drivers": [
+        "git_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "git create reflected"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "node.run_script",
+      "domain": "node",
+      "action": "run_script",
+      "description": "Run a Node.js script and capture stdout/stderr",
+      "eligible_drivers": [
+        "node_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "EXIT_CODE"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "node.check_syntax",
+      "domain": "node",
+      "action": "check_syntax",
+      "description": "Validate Node.js script syntax without executing",
+      "eligible_drivers": [
+        "node_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "EXIT_CODE"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "node.version",
+      "domain": "node",
+      "action": "version",
+      "description": "Report the installed Node.js version",
+      "eligible_drivers": [
+        "node_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "EXIT_CODE"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "python.run_script",
+      "domain": "python",
+      "action": "run_script",
+      "description": "Run a Python script and capture stdout/stderr",
+      "eligible_drivers": [
+        "python_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "EXIT_CODE"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "python.check_syntax",
+      "domain": "python",
+      "action": "check_syntax",
+      "description": "Validate Python script syntax without executing",
+      "eligible_drivers": [
+        "python_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "EXIT_CODE"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "python.version",
+      "domain": "python",
+      "action": "version",
+      "description": "Report the installed Python version",
+      "eligible_drivers": [
+        "python_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "EXIT_CODE"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "mouse.click",
+      "domain": "input.mouse",
+      "action": "click",
+      "description": "Click mouse button at coordinates",
+      "arguments": {
+        "x": "integer 0+",
+        "y": "integer 0+",
+        "button": "left|right|middle (default left)"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "cursor position updated"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "mouse.double_click",
+      "domain": "input.mouse",
+      "action": "double_click",
+      "description": "Double-click at coordinates",
+      "arguments": {
+        "x": "integer 0+",
+        "y": "integer 0+"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "cursor position updated"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "mouse.right_click",
+      "domain": "input.mouse",
+      "action": "right_click",
+      "description": "Right-click at coordinates",
+      "arguments": {
+        "x": "integer 0+",
+        "y": "integer 0+"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "cursor position updated"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "mouse.move",
+      "domain": "input.mouse",
+      "action": "move",
+      "description": "Move cursor to coordinates (no click)",
+      "arguments": {
+        "x": "integer 0+",
+        "y": "integer 0+"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "cursor position updated"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "mouse.scroll",
+      "domain": "input.mouse",
+      "action": "scroll",
+      "description": "Scroll wheel at current cursor position",
+      "arguments": {
+        "direction": "up|down",
+        "amount": "integer (default 3)"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "cursor position updated"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "mouse.drag",
+      "domain": "input.mouse",
+      "action": "drag",
+      "description": "Click-and-drag from one point to another",
+      "arguments": {
+        "x": "integer 0+",
+        "y": "integer 0+",
+        "drag_to_x": "integer 0+",
+        "drag_to_y": "integer 0+"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "cursor position updated"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "keyboard.type",
+      "domain": "input.keyboard",
+      "action": "type",
+      "description": "Type literal text into the focused control",
+      "arguments": {
+        "text": "string to type"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "text or shortcut reflected in active control"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "keyboard.shortcut",
+      "domain": "input.keyboard",
+      "action": "shortcut",
+      "description": "Send a named keyboard shortcut",
+      "arguments": {
+        "shortcut": "ctrl+c | ctrl+v | alt+tab | enter | escape | etc."
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "text or shortcut reflected in active control"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "screen.capture",
+      "domain": "screen",
+      "action": "capture",
+      "description": "Capture a screenshot of the primary display to a PNG file",
+      "arguments": {
+        "path": "output path (optional, defaults to system temp)"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "ARTIFACT",
+        "expected": [
+          "screenshot.png"
+        ]
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "screen.identify_focused",
+      "domain": "screen",
+      "action": "identify_focused",
+      "description": "Identify the currently focused window (title + handle)",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "focused window title returned"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "window.list",
+      "domain": "window",
+      "action": "list",
+      "description": "List all open windows (process, title, handle)",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "window state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "window.focus",
+      "domain": "window",
+      "action": "focus",
+      "description": "Bring a window to the foreground by handle",
+      "arguments": {
+        "hwnd": "window handle integer",
+        "title": "case-insensitive substring of the window title"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "window state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "window.close_focused",
+      "domain": "window",
+      "action": "close_focused",
+      "description": "Close the currently focused window",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "window state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "window.minimize_focused",
+      "domain": "window",
+      "action": "minimize_focused",
+      "description": "Minimize the currently focused window",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "window state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "process.list",
+      "domain": "process",
+      "action": "list",
+      "description": "List running processes sorted by CPU",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "process table reflects change"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "process.kill_by_name",
+      "domain": "process",
+      "action": "kill_by_name",
+      "description": "Kill all processes matching a name",
+      "arguments": {
+        "name": "process name (no extension)"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "process table reflects change"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "process.kill_by_pid",
+      "domain": "process",
+      "action": "kill_by_pid",
+      "description": "Kill a process by PID",
+      "arguments": {
+        "pid": "process ID integer"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "process table reflects change"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "clipboard.read",
+      "domain": "clipboard",
+      "action": "read",
+      "description": "Read the current clipboard text contents",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "clipboard state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "clipboard.write",
+      "domain": "clipboard",
+      "action": "write",
+      "description": "Write text to the clipboard",
+      "arguments": {
+        "text": "text to place on clipboard"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "clipboard state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "audio.mute",
+      "domain": "audio",
+      "action": "mute",
+      "description": "Mute system audio",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "audio mute/volume state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "audio.unmute",
+      "domain": "audio",
+      "action": "unmute",
+      "description": "Unmute system audio",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "audio mute/volume state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "audio.set_volume",
+      "domain": "audio",
+      "action": "set_volume",
+      "description": "Set system volume to a percentage 0-100",
+      "arguments": {
+        "level": "integer 0-100"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "audio mute/volume state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "device.bluetooth.enable",
+      "domain": "device.bluetooth",
+      "action": "enable",
+      "description": "Enable the Bluetooth radio via PnP device manager",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "Bluetooth radio state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "device.bluetooth.disable",
+      "domain": "device.bluetooth",
+      "action": "disable",
+      "description": "Disable the Bluetooth radio via PnP device manager",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "Bluetooth radio state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "device.wifi.enable",
+      "domain": "device.wifi",
+      "action": "enable",
+      "description": "Enable the Wi-Fi network adapter",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "Wi-Fi adapter state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "device.wifi.disable",
+      "domain": "device.wifi",
+      "action": "disable",
+      "description": "Disable the Wi-Fi network adapter",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "Wi-Fi adapter state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "power.sleep",
+      "domain": "power",
+      "action": "sleep",
+      "description": "Put the computer to sleep (REQUIRES OPERATOR CONFIRMATION)",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "power state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "power.shutdown",
+      "domain": "power",
+      "action": "shutdown",
+      "description": "Shut down the computer (REQUIRES OPERATOR CONFIRMATION)",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "power state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "power.lock",
+      "domain": "power",
+      "action": "lock",
+      "description": "Lock the workstation",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "power state changed"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "system.network.inspect",
+      "domain": "system.network",
+      "action": "inspect",
+      "description": "Inspect active Windows network adapters, addresses, gateways, and DNS configuration",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "active adapter and IP configuration are observable"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "ui.automation.inspect_focused",
+      "domain": "ui.automation",
+      "action": "inspect_focused",
+      "description": "Inspect the focused Windows UI Automation element and its control hierarchy",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "focused UI Automation hierarchy is observable"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "service.list",
+      "domain": "service",
+      "action": "list",
+      "description": "List installed Windows services and their current status",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "Windows service state is returned from the Service Control Manager"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "system.registry.get_value",
+      "domain": "system.registry",
+      "action": "get_value",
+      "description": "Read one named value from an explicit Windows Registry provider path",
+      "arguments": {
+        "path": "HKLM/HKCU/HKCR/HKU/HKCC provider path",
+        "name": "registry value name"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "requested registry value is returned from the named path"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "system.shell.get_association",
+      "domain": "system.shell",
+      "action": "get_association",
+      "description": "Inspect the Windows shell class and open command associated with a file extension",
+      "arguments": {
+        "extension": "file extension such as .txt"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "shell association is returned from HKEY_CLASSES_ROOT"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "system.tasks.list",
+      "domain": "system.tasks",
+      "action": "list",
+      "description": "List Windows Scheduled Tasks and their current state",
+      "arguments": {},
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "scheduled task state is returned from Task Scheduler"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "display.set_brightness",
+      "domain": "display",
+      "action": "set_brightness",
+      "description": "Set display brightness 0-100 (BACKEND NEEDED: no driver implements this yet)",
+      "arguments": {
+        "level": "integer 0-100"
+      },
+      "eligible_drivers": [],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "display brightness changed"
+      },
+      "fallback_capabilities": [],
+      "_status": "intent_router_only"
+    },
+    {
+      "capability_id": "service.restart",
+      "domain": "service",
+      "action": "restart",
+      "description": "Restart a named PurpClaw service (INTENT KNOWN; lifecycle driver not yet implemented)",
+      "arguments": {
+        "name": "canonical service name"
+      },
+      "eligible_drivers": [],
+      "permission_class": "full-system",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "service process was replaced and returned healthy"
+      },
+      "fallback_capabilities": [],
+      "_status": "intent_router_only"
+    },
+    {
+      "capability_id": "browser.open",
+      "domain": "browser",
+      "action": "open",
+      "description": "Open a URL in the persistent PurpClaw browser profile",
+      "arguments": {
+        "url": "absolute URL or hostname",
+        "newTab": "whether to open a new tab in the same profile"
+      },
+      "eligible_drivers": [
+        "browser_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "active tab URL matches requested target"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "browser.observe",
+      "domain": "browser",
+      "action": "observe",
+      "description": "Observe URL, title, elements, focused control, tabs, and media state",
+      "arguments": {},
+      "eligible_drivers": [
+        "browser_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "structured browser state returned"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "browser.click",
+      "domain": "browser",
+      "action": "click",
+      "description": "Click visible text or a selector in the active tab",
+      "arguments": {
+        "target": "visible text or CSS selector"
+      },
+      "eligible_drivers": [
+        "browser_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "click completed and active tab remains observable"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "browser.type",
+      "domain": "browser",
+      "action": "type",
+      "description": "Type into a visible or selected browser field",
+      "arguments": {
+        "text": "text to enter",
+        "selector": "optional CSS selector",
+        "submit": "press Enter after typing"
+      },
+      "eligible_drivers": [
+        "browser_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "field value or resulting navigation reflects typed input"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "browser.play",
+      "domain": "browser",
+      "action": "play",
+      "description": "Start media in the active browser tab",
+      "arguments": {},
+      "eligible_drivers": [
+        "browser_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "media playing is true and currentTime advances"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "browser.tabs",
+      "domain": "browser",
+      "action": "tabs",
+      "description": "List tabs in the persistent browser context",
+      "arguments": {},
+      "eligible_drivers": [
+        "browser_native"
+      ],
+      "permission_class": "review",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "tab list returned from the persistent context"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "browser.play_first_result",
+      "domain": "browser",
+      "action": "play_first_result",
+      "description": "Search YouTube and play the first result through the persistent native browser controller",
+      "arguments": {
+        "query": "media search query"
+      },
+      "eligible_drivers": [
+        "browser_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "media is playing and playback time advances"
+      },
+      "fallback_capabilities": []
+    },
+    {
+      "capability_id": "app.launch",
+      "domain": "application",
+      "action": "launch",
+      "description": "Launch an application by name (uses Start-Process with fallback to AppsFolder shell)",
+      "arguments": {
+        "name": "application name or executable"
+      },
+      "eligible_drivers": [
+        "windows_pc_native"
+      ],
+      "permission_class": "agent-actions",
+      "verification": {
+        "mode": "QUERY_STATE",
+        "query": "process started"
+      },
+      "fallback_capabilities": []
+    }
+  ]
+}

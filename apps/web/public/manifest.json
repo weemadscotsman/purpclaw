@@ -1,0 +1,39 @@
+{
+  "name": "PURPCLAW \u2014 AI Workstation",
+  "short_name": "PURPCLAW",
+  "description": "AI workstation OS \u2014 local-first, multi-provider, governed agent runtime",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07040e",
+  "theme_color": "#a855f7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "productivity",
+    "developer tools"
+  ],
+  "shortcuts": [
+    {
+      "name": "New Task",
+      "url": "/?action=new-task",
+      "description": "Run a new task"
+    },
+    {
+      "name": "Chat",
+      "url": "/?tab=chat",
+      "description": "Open chat"
+    },
+    {
+      "name": "Memory",
+      "url": "/?tab=memory",
+      "description": "Memory explorer"
+    }
+  ]
+}

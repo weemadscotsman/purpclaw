@@ -1,0 +1,7 @@
+{
+  "name": "@purpclaw/permissions",
+  "version": "1.0.0",
+  "description": "PURPCLAW unified permission engine",
+  "main": "index.js",
+  "private": true
+}

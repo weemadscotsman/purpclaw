@@ -1,0 +1,7 @@
+{
+  "name": "@purpclaw/session-runtime",
+  "version": "1.0.0",
+  "description": "PURPCLAW unified session owner",
+  "main": "index.js",
+  "private": true
+}

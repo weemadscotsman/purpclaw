@@ -1,0 +1,96 @@
+name: Stack checks
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: stack-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare source footprint with base
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if ! git rev-parse --verify --quiet "${BASE:-HEAD^}^{commit}" >/dev/null; then BASE=HEAD^; fi
+          python delivery/compare.py "${BASE:-HEAD^}" HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison
+          path: comparison.json
+          retention-days: 14
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node --check bin/purpclaw.js && node --check apps/tui/main.js && node --check apps/cli/harness.js
+      - run: npm test
+      - run: npm run build
+      - run: npm pack --dry-run --ignore-scripts --json > package-files.json
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check apps/desktop/main.js && node --check apps/desktop/preload.js
+      - name: Package the standalone shell without the monorepo dependency tree
+        run: |
+          New-Item -ItemType Directory -Path shell
+          Copy-Item apps/desktop/main.js,apps/desktop/preload.js,apps/desktop/index.html,apps/desktop/package.json -Destination shell
+          npx --yes @electron/packager@18.3.6 shell PURP --electron-version=33.4.11 --platform=win32 --arch=x64 --out=preview --no-prune
+          if (!(Test-Path preview/PURP-win32-x64/PURP.exe)) { throw "Missing PURP.exe" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-preview
+          path: preview/PURP-win32-x64/
+          if-no-files-found: error
+          retention-days: 5
+  report:
+    if: always() && github.event_name == 'schedule'
+    needs: [compare, web, desktop]
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Track recurring six-hour failures in one issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ contains(needs.*.result, 'failure') }}
+        run: |
+          set -eu
+          title="Six-hour stack checks failing"
+          issue=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title --jq '.[]|select(.title=="Six-hour stack checks failing")|.number' | head -1)
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "$FAILED" = true ]; then
+            if [ -z "$issue" ]; then
+              gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "Reproduce the failure and add a regression test. $run"
+            else
+              gh issue comment "$issue" -R "$GITHUB_REPOSITORY" --body "Still failing in $run"
+            fi
+          fi

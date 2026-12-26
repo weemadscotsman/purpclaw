@@ -1,0 +1,54 @@
+{
+  "$schema_version": "1.0",
+  "source": "Canonical composer-role to persistent-Soul assignments",
+  "roles": [
+    {
+      "role_id": "planner",
+      "label": "Planner",
+      "canonical_agent": "navigator",
+      "reason": "NAVIGATOR is the canonical Route Planner"
+    },
+    {
+      "role_id": "researcher",
+      "label": "Research",
+      "canonical_agent": "scientist",
+      "reason": "SCIENTIST is the canonical Research Lead"
+    },
+    {
+      "role_id": "builder",
+      "label": "Builder",
+      "canonical_agent": "robot",
+      "reason": "ROBOT is the canonical Precision Engineer"
+    },
+    {
+      "role_id": "security",
+      "label": "Security",
+      "canonical_agent": "owl",
+      "reason": "OWL is the canonical Security Auditor"
+    },
+    {
+      "role_id": "designer",
+      "label": "Designer",
+      "canonical_agent": "panda",
+      "reason": "PANDA is the canonical Content Specialist in Creative"
+    },
+    {
+      "role_id": "video",
+      "label": "Video",
+      "canonical_agent": "goose",
+      "reason": "GOOSE is a canonical Media Ops Soul"
+    },
+    {
+      "role_id": "audio",
+      "label": "Audio",
+      "canonical_agent": "parrot",
+      "reason": "PARROT is a canonical Media Ops communication bridge"
+    },
+    {
+      "role_id": "custom",
+      "label": "Custom",
+      "canonical_agent": "claw",
+      "reason": "CLAW is the canonical Tooling Integrator for custom capability work"
+    }
+  ]
+}
