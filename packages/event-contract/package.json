@@ -1,0 +1,7 @@
+{
+  "name": "@purpclaw/event-contract",
+  "version": "1.0.0",
+  "description": "PURPCLAW canonical event schema, EventBus with replay",
+  "main": "index.js",
+  "private": true
+}

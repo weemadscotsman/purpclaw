@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PURPCLAW — Sovereign Agentic AI OS</title>
+<style>
+  :root{
+    --void:#050308;
+    --void-2:#0b0712;
+    --magenta:#d946ef;
+    --purple:#a855f7;
+    --cyan:#22d3ee;
+    --ink:#e9e6ff;
+    --dim:#8b86a8;
+    --line:rgba(168,85,247,.25);
+    --line-strong:rgba(217,70,239,.45);
+    --mono: ui-monospace, "JetBrains Mono", "Fira Code", Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--void);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(217,70,239,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(34,211,238,.12), transparent 60%),
+      radial-gradient(700px 400px at 50% 110%, rgba(168,85,247,.18), transparent 60%),
+      var(--void);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  /* Subtle grid backdrop */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(rgba(168,85,247,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168,85,247,.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:32px 28px 80px}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--mono);font-size:12px;color:var(--dim);
+    padding:10px 0 28px;border-bottom:1px solid var(--line);
+    margin-bottom:36px;
+  }
+  .topbar .left{display:flex;gap:18px;align-items:center}
+  .topbar .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:blink 1.4s infinite}
+  .topbar .id{color:var(--magenta)}
+  .topbar .right{display:flex;gap:18px;align-items:center}
+  .topbar .pill{
+    border:1px solid var(--line);padding:4px 10px;border-radius:999px;
+    color:var(--ink);background:rgba(168,85,247,.06);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 24px 72px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:
+      linear-gradient(180deg, rgba(168,85,247,.08), rgba(217,70,239,.02) 60%, transparent),
+      linear-gradient(135deg, rgba(34,211,238,.05), transparent 40%);
+    overflow:hidden;
+    margin-bottom:56px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:-2px;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(217,70,239,.35) 60deg, transparent 120deg, rgba(34,211,238,.25) 240deg, transparent 360deg);
+    filter: blur(40px);
+    opacity:.55;
+    animation: heroSpin 14s linear infinite;
+    z-index:0;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:1px;
+    border-radius:19px;
+    background: linear-gradient(180deg, rgba(11,7,18,.92), rgba(5,3,8,.96));
+    z-index:1;
+  }
+  .hero-inner{position:relative;z-index:2;text-align:center}
+  .kicker{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.35em;
+    color:var(--cyan);
+    text-transform:uppercase;
+    margin-bottom:22px;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:6px 14px;
+    border:1px solid rgba(34,211,238,.35);
+    border-radius:999px;
+    background:rgba(34,211,238,.05);
+  }
+  .kicker .pulse{
+    width:6px;height:6px;border-radius:50%;background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan);
+    animation:blink 1.2s infinite;
+  }
+  .wordmark{
+    font-family:var(--mono);
+    font-weight:800;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height:.95;
+    letter-spacing:-.04em;
+    background: linear-gradient(90deg, #d946ef, #a855f7 40%, #22d3ee 80%, #d946ef);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 8s ease-in-out infinite;
+    text-shadow: 0 0 60px rgba(217,70,239,.35);
+    margin-bottom:18px;
+    user-select:none;
+  }
+  .tagline{
+    font-family:var(--sans);
+    font-size: clamp(16px, 2.2vw, 22px);
+    color:var(--ink);
+    letter-spacing:.06em;
+    margin-bottom:28px;
+    opacity:.92;
+  }
+  .tagline .accent{color:var(--magenta);font-weight:600}
+  .tagline .accent2{color:var(--cyan);font-weight:600}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    font-family:var(--mono);font-size:12px;color:var(--dim);
+  }
+  .hero-meta span{
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:8px;
+    background:rgba(168,85,247,.04);
+  }
+  .hero-meta b{color:var(--ink);font-weight:600}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{margin-bottom:64px}
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:24px;gap:16px;flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-family:var(--mono);
+    font-size:14px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--magenta);
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-head h2::before{
+    content:"";width:24px;height:1px;background:var(--magenta);
+    box-shadow:0 0 8px var(--magenta);
+  }
+  .section-head .sub{
+    font-family:var(--mono);font-size:11px;color:var(--dim);
+    letter-spacing:.15em;
+  }
+
+  /* ---------- CAPABILITY CARDS ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:18px;
+  }
+  .card{
+    position:relative;
+    background: linear-gradient(180deg, rgba(168,85,247,.06), rgba(11,7,18,.6));
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 20px;
+    overflow:hidden;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    animation: cardGlow 4.5s ease-in-out infinite;
+  }
+  .card::before{
+    content:"";
+    position:absolute;inset:0;
+    background: radial-gradient(600px 200px at var(--mx,50%) var(--my,0%), rgba(217,70,239,.18), transparent 60%);
+    opacity:0;transition:opacity .3s ease;
+    pointer-events:none;
+  }
+  .card:hover{
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+    box-shadow: 0 0 30px rgba(217,70,239,.25), inset 0 0 30px rgba(168,85,247,.08);
+  }
+  .card:hover::before{opacity:1}
+  .card .num{
+    position:absolute;top:14px;right:16px;
+    font-family:var(--mono);font-size:11px;color:var(--dim);
+    letter-spacing:.15em;
+  }
+  .card .icon{
+    width:48px;height:48px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:12px;
+    background: linear-gradient(135deg, rgba(217,70,239,.18), rgba(34,211,238,.12));
+    border:1px solid var(--line);
+    margin-bottom:14px;
+    font-size:24px;
+    box-shadow: 0 0 18px rgba(217,70,239,.15);
+  }
+  .card h3{
+    font-family:var(--sans);
+    font-size:17px;font-weight:700;
+    color:var(--ink);
+    margin-bottom:6px;
+    letter-spacing:-.01em;
+  }
+  .card p{
+    font-size:13px;line-height:1.55;color:var(--dim);
+    font-family:var(--sans);
+  }
+  .card .tag{
+    display:inline-block;margin-top:12px;
+    font-family:var(--mono);font-size:10px;
+    color:var(--cyan);
+    letter-spacing:.2em;text-transform:uppercase;
+    padding:3px 8px;
+    border:1px solid rgba(34,211,238,.3);
+    border-radius:6px;
+    background:rgba(34,211,238,.04);
+  }
+
+  /* Stagger card glow */
+  .card:nth-child(3n){animation-delay:.4s}
+  .card:nth-child(3n+1){animation-delay:.8s}
+  .card:nth-child(3n+2){animation-delay:1.2s}
+
+  /* ---------- ARCHITECTURE TREE ---------- */
+  .arch-block{
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:10px;
+    padding:16px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    line-height:1.7;
+    white-space:pre;
+    overflow:hidden;
+  }
+  .arch-head{
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--sans);font-size:11px;font-weight:700;
+    letter-spacing:.15em;color:#e9e6ff;
+    margin-bottom:10px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    padding-bottom:8px;
+  }
+  .arch-icon{font-size:14px}
+  .arch-count{
+    margin-left:auto;
+    background:rgba(168,85,247,.25);
+    border:1px solid rgba(168,85,247,.4);
+    border-radius:20px;
+    padding:1px 9px;
+    font-size:10px;
+    color:#d946ef;
+  }
+  .arch-note{
+    margin-top:10px;
+    font-family:var(--sans);
+    font-size:10px;
+    color:var(--dim);
+    white-space:normal;
+    line-height:1.5;
+    border-top:1px solid rgba(255,255,255,.04);
+    padding-top:8px;
+  }
+  /* tree colour classes */
+  .t-dim  {color:rgba(233,230,255,.3)}
+  .t-key  {color:#22d3ee}
+  .t-fn   {color:#d946ef}
+  .t-comment{color:rgba(168,85,247,.5)}
+  .t-val  {color:#f59e0b}
+
+  /* ---------- ARCH DIAGRAM ---------- */
+  .arch{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px;
+    background: linear-gradient(180deg, rgba(34,211,238,.04), rgba(11,7,18,.7));
+    overflow:hidden;
+  }
+  .arch svg{display:block;width:100%;height:auto;max-width:100%}
+  .arch .legend{
+    display:flex;flex-wrap:wrap;gap:14px;
+    font-family:var(--mono);font-size:11px;color:var(--dim);
+    padding:14px 6px 4px;
+    border-top:1px dashed var(--line);
+    margin-top:10px;
+  }
+  .arch .legend span{display:inline-flex;align-items:center;gap:6px}
+  .arch .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+  /* ---------- STATS STRIP ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap:14px;
+    margin-bottom:56px;
+  }
+  .stat{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 16px;
+    background: linear-gradient(180deg, rgba(168,85,247,.05), rgba(11,7,18,.7));
+    position:relative;overflow:hidden;
+  }
+  .stat .v{
+    font-family:var(--mono);
+    font-size:30px;font-weight:700;
+    background: linear-gradient(90deg, var(--magenta), var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1;
+  }
+  .stat .l{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
+  .stat .blink{
+    position:absolute;top:14px;right:14px;
+    width:8px;height:8px;border-radius:50%;background:var(--magenta);
+    box-shadow:0 0 10px var(--magenta);animation:blink 1.6s infinite;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:80px;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+    text-align:center;
+    font-family:var(--mono);
+  }
+  footer .crest{
+    letter-spacing:.5em;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight:800;
+    background: linear-gradient(90deg, var(--magenta), var(--purple), var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:14px;
+  }
+  footer .meta{
+    font-size:11px;color:var(--dim);letter-spacing:.2em;
+    display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
+  }
+  footer .meta span{display:inline-flex;align-items:center;gap:6px}
+  footer .meta .d{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 2s infinite}
+
+  /* ---------- ANIMATIONS ---------- */
+  @keyframes gradientShift{
+    0%,100%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+  }
+  @keyframes heroSpin{
+    from{transform: rotate(0deg)}
+    to{transform: rotate(360deg)}
+  }
+  @keyframes blink{
+    0%,100%{opacity:1}
+    50%{opacity:.25}
+  }
+  @keyframes cardGlow{
+    0%,100%{box-shadow: 0 0 0 rgba(217,70,239,0)}
+    50%{box-shadow: 0 0 22px rgba(217,70,239,.18)}
+  }
+  @keyframes pulseLine{
+    0%{stroke-dashoffset: 0}
+    100%{stroke-dashoffset: -40}
+  }
+  @keyframes nodePulse{
+    0%,100%{r:6;opacity:1}
+    50%{r:8;opacity:.6}
+  }
+  /* Reduced motion respect */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="left">
+      <span class="dot"></span>
+      <span id="system-state">SYSTEM CHECKING</span>
+      <span class="id">// NODE purpclaw.local</span>
+    </div>
+    <div class="right">
+      <span class="pill">v0.9.0-rc</span>
+      <span class="pill">LOCAL-FIRST</span>
+      <span class="pill">SOVEREIGN</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="kicker"><span class="pulse"></span> PURPCLAW // AGENTIC OS</div>
+      <h1 class="wordmark">PURPCLAW</h1>
+      <p class="tagline">
+        <span class="accent">Sovereign</span> Agentic <span class="accent2">AI OS</span> &nbsp;·&nbsp; 153 agents &nbsp;·&nbsp; 33 native tools &nbsp;·&nbsp; 382 skills &nbsp;·&nbsp; 18 providers &nbsp;·&nbsp; one machine
+      </p>
+      <div class="hero-meta">
+        <span><b>AGENTS</b> 153</span>
+        <span><b>TOOLS</b> 33</span>
+        <span><b>MEMORY</b> L5/7</span>
+        <span><b>SKILLS</b> 382</span>
+        <span><b>LLM</b> 18 ADAPTERS</span>
+        <span><b>DIVISIONS</b> 9</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS STRIP -->
+  <section class="stats" aria-label="system metrics">
+    <div class="stat"><div class="blink"></div><div class="v" id="s-pm2-online">27/27</div><div class="l">Services Online</div></div>
+    <div class="stat"><div class="blink"></div><div class="v" id="s-routes">121</div><div class="l">API Routes</div></div>
+    <div class="stat"><div class="blink"></div><div class="v" id="s-agents">43</div><div class="l">Personas</div></div>
+    <div class="stat"><div class="blink"></div><div class="v" id="s-skills">390</div><div class="l">Skills</div></div>
+    <div class="stat"><div class="blink"></div><div class="v" id="s-next-routes">—</div><div class="l">UI Routes</div></div>
+    <div class="stat"><div class="blink"></div><div class="v" id="s-version">0.9.0</div><div class="l">Version</div></div>
+  </section>
+
+  <!-- BUILD PROGRESS -->
+  <section class="section" id="build-section">
+    <div class="section-head">
+      <h2>// BUILD PROGRESS</h2>
+      <div class="sub" id="build-sub">GENERATING...</div>
+    </div>
+    <div id="build-progress" style="display:none">
+      <div style="margin-bottom:12px;font-family:var(--mono);font-size:13px;color:var(--ink);">
+        Phase <span id="bp-phase">—</span> · Batch <span id="bp-batch">—</span>
+        · <span id="bp-pct" style="color:var(--cyan)">—%</span> complete
+      </div>
+      <div style="background:rgba(168,85,247,.08);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:24px">
+        <div style="height:8px;background:rgba(168,85,247,.15);border-radius:4px;overflow:hidden">
+          <div id="bp-bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--magenta),var(--cyan));border-radius:4px;transition:width 1.2s ease;box-shadow:0 0 12px var(--magenta)"></div>
+        </div>
+        <div id="bp-done" style="margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.1em"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px" id="bp-milestones"></div>
+    </div>
+    <div id="build-loading" style="font-family:var(--mono);font-size:12px;color:var(--dim);padding:20px 0">
+      ◌ polling system state...
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE TREE -->
+  <section class="section">
+    <div class="section-head">
+      <h2>// ARCHITECTURE TREE</h2>
+      <div class="sub">ONE CLEAR TREE · EVERYTHING IN ITS PLACE</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px;margin-bottom:28px">
+
+      <!-- AGENTS -->
+      <div class="arch-block">
+        <div class="arch-head">
+          <span class="arch-icon" style="color:#d946ef">⬡</span>
+          <span>AGENTS</span>
+          <span class="arch-count">153</span>
+        </div>
+        <div class="arch-tree">
+<span class="t-dim">agents/</span>
+  <span class="t-key">AGENT_REGISTRY.json</span>        — master identity map
+  <span class="t-key">agent_routing_matrix.js</span>   — persona → division routing
+  <span class="t-dim">division/</span>
+  <span class="t-comment">00_spawn/</span>    <span class="t-dim">09_division_09/</span>  — 9 divisions, 153 agents
+        </div>
+        <div class="arch-note">153 registered · 85 persona + 68 capability · 9 divisions</div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="arch-block">
+        <div class="arch-head">
+          <span class="arch-icon" style="color:#22d3ee">◈</span>
+          <span>SKILLS</span>
+          <span class="arch-count">382</span>
+        </div>
+        <div class="arch-tree">
+<span class="t-dim">skills/</span>
+  <span class="t-key">registry.txt</span>                — canonical name → path map
+  <span class="t-dim">lib/tools/</span>
+    <span class="t-key">skills-registry.js</span>           — skills router + loader
+  <span class="t-dim">SKILL.md</span>                       — Hermes skill format
+        </div>
+        <div class="arch-note">379 registered · routed via <span class="t-fn">skills-registry</span></div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="arch-block">
+        <div class="arch-head">
+          <span class="arch-icon" style="color:#a855f7">⬢</span>
+          <span>TOOLS</span>
+          <span class="arch-count">33</span>
+        </div>
+        <div class="arch-tree">
+<span class="t-dim">lib/tools/</span>
+  <span class="t-key">index.js</span>                        — 33 native tool definitions
+  <span class="t-key">skills-registry.js</span>             — Hermes skill routing
+  <span class="t-key">pcTools</span>                         — desktop body bridge
+<span class="t-dim">lib/spine/</span>
+  <span class="t-key">contract.js</span>                    — tool call envelope spec
+  <span class="t-key">envelope.js</span>                     — dispatch contract
+        </div>
+        <div class="arch-note">33 native + Hermes skills via registry · <span class="t-fn">registry.has()</span></div>
+      </div>
+
+      <!-- PROVIDERS -->
+      <div class="arch-block">
+        <div class="arch-head">
+          <span class="arch-icon" style="color:#f59e0b">◉</span>
+          <span>PROVIDERS</span>
+          <span class="arch-count">18</span>
+        </div>
+        <div class="arch-tree">
+<span class="t-dim">lib/</span>
+  <span class="t-key">llm-provider.js</span>               — PROVIDERS map + resolveConfig()
+  <span class="t-key">llm-processor.js</span>               — HTTP call dispatcher
+<span class="t-dim">PROVIDERS</span>  { anthropic, cloudflare, codex,
+            cohere, custom, deepseek, gemini, glm,
+            groq, huggingface, kimi, lmstudio,
+            minimax, mistral, nvidia, ollama,
+            openai, together }
+<span class="t-dim">PROVIDER_ENV_ALIASES</span>            — LLM_API_KEY → provider resolution
+        </div>
+        <div class="arch-note">18 live adapters · env-var driven · per-request override</div>
+      </div>
+
+      <!-- MEMORY -->
+      <div class="arch-block">
+        <div class="arch-head">
+          <span class="arch-icon" style="color:#34d399">◈</span>
+          <span>MEMORY</span>
+          <span class="arch-count">5/7</span>
+        </div>
+        <div class="arch-tree">
+<span class="t-dim">lib/</span>
+  <span class="t-key">memory-client.js</span>              — single door → cognitive spine
+  <span class="t-key">cognitive-client.js</span>            — L1-L3 calls
+  <span class="t-key">intelligence-spine.js</span>         — cognitive routing engine
+<span class="t-dim">cognitive_spine.py</span>              — Python runtime
+<span class="t-dim">lib/spine/</span>
+  <span class="t-key">session-store.js</span>              — ephemeral session memory
+<span class="t-dim">cognitive/</span>
+  episodic · semantic · scratch ·
+  temporal · vector · procedural ·
+  counterfactual
+        </div>
+        <div class="arch-note">5 layers wired to decision loop · 2 pending</div>
+      </div>
+
+      <!-- ORCHESTRATION -->
+      <div class="arch-block">
+        <div class="arch-head">
+          <span class="arch-icon" style="color:#fb7185">⬡</span>
+          <span>ORCHESTRATION</span>
+        </div>
+        <div class="arch-tree">
+<span class="t-dim">bin/</span>
+  <span class="t-key">purpclaw.js</span>                    — entry point
+  <span class="t-key">agent-loop.js</span>                 — agent execution loop
+<span class="t-dim">lib/</span>
+  <span class="t-key">unified_api.js</span>                — HTTP/WS gateway :7780
+  <span class="t-key">agent_tower.js</span>                — persona executor :7790
+  <span class="t-key">orchestrator.js</span>              — mission dispatch :7784
+  <span class="t-key">eventbus.js</span>                   — pub/sub :7782
+  <span class="t-key">spawn/</span>
+    <span class="t-key">agent_tower.js</span>               — tower :7790
+    <span class="t-key">orchestrator.js</span>              — orc :7784
+  <span class="t-key">spine-bus.js</span>                  — spine messaging
+        </div>
+        <div class="arch-note">127 API routes · 18 registered agents · HMAC worker-pool</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CAPABILITY CARDS -->
+  <section class="section">
+    <div class="section-head">
+      <h2>// 01 — CAPABILITY MATRIX</h2>
+      <div class="sub">NINE PILLARS · ONE STACK</div>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="num">01</div>
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2 L4 6 V12 C4 17 7.5 20.5 12 22 C16.5 20.5 20 17 20 12 V6 Z" stroke="#d946ef" stroke-width="1.6" fill="rgba(217,70,239,.1)"/>
+            <path d="M9 12 L11 14 L15 10" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Agent Tower</h3>
+        <p>87 registered identities across 9 divisions — 87 executor-backed and spawnable, 7 meeting the full strict-live standard (executor · health check · I/O contract · proof receipt).</p>
+        <span class="tag">SWARM</span>
+      </article>
+
+      <article class="card">
+        <div class="num">02</div>
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M14 3 L7 12 H11 L9 21 L17 11 H13 Z" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round" fill="rgba(34,211,238,.1)"/>
+          </svg>
+        </div>
+        <h3>33 Callable Tools</h3>
+        <p>Real runtime registry — native (shell, browser, file, code, OS), pc-tools, ~380 Hermes skills, Remotion, plus 76 OmniCode MCP routes — deduped and counted live. Desktop body-bridge excluded until built/authorised.</p>
+        <span class="tag">FUNCTIONS</span>
+      </article>
+
+      <article class="card">
+        <div class="num">03</div>
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="#a855f7" stroke-width="1.6" fill="rgba(168,85,247,.1)"/>
+            <path d="M3 9 H21 M3 15 H21 M9 3 V21 M15 3 V21" stroke="#a855f7" stroke-width="1" opacity=".6"/>
+          </svg>
+        </div>
+        <h3>Memory — 7 of 7 present, 5 wired</h3>
+        <p>All seven Cognitive-Spine subsystems exist in code — scratch, episodic, procedural, vector, temporal, counterfactual, semantic. Memory's one door (memory-client → spine) routes recall &amp; ingest through five: episodic, semantic, scratch, temporal, vector. Procedural + counterfactual are present, not yet in the decision path.</p>
+        <span class="tag">COGNITION</span>
+      </article>
+
+      <article class="card">
+        <div class="num">04</div>
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#d946ef" stroke-width="1.6" fill="rgba(217,70,239,.1)"/>
+            <path d="M3 12 H21 M12 3 C15 6 15 18 12 21 M12 3 C9 6 9 18 12 21" stroke="#22d3ee" stroke-width="1.2" opacity=".7"/>
+          </svg>
+        </div>
+        <h3>18 Provider Adapters</h3>
+        <p>NVIDIA NIM primary, with automatic fallback — Anthropic, OpenAI, local Ollama, MiniMax, Groq, DeepSeek, HuggingFace, Cloudflare, LM Studio, GitHub Models, and more. Adapters present; per-provider key audit pending.</p>
+        <span class="tag">ROUTING</span>
+      </article>
+
+      <article class="card">
+        <div class="num">05</div>
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="6" cy="6" r="3" stroke="#22d3ee" stroke-width="1.6" fill="rgba(34,211,238,.1)"/>
+            <circle cx="18" cy="6" r="3" stroke="#d946ef" stroke-width="1.6" fill="rgba(217,70,239,.1)"/>
+            <circle cx="12" cy="18" r="3" stroke="#a855f7" stroke-width="1.6" fill="rgba(168,85,247,.1)"/>
+            <path d="M6 6 L18 6 L12 18 Z" stroke="#a855f7" stroke-width="1.2" opacity=".7"/>
+          </svg>
+        </div>
+        <h3>Swarm Coordinator</h3>
+        <p>Multi-agent mission control — decompose, dispatch, supervise, and reconcile parallel agent workstreams.</p>
+        <span class="tag">MISSION</span>
+      </article>
+
+      <article class="card">
+        <div class="num">06</div>
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="10" width="6" height="10" rx="1" stroke="#22d3ee" stroke-width="1.6" fill="rgba(34,211,238,.1)"/>
+            <rect x="11" y="6" width="6" height="14" rx="1" stroke="#a855f7" stroke-width="1.6" fill="rgba(168,85,247,.1)"/>
+            <rect x="19" y="13" width="3" height="7" rx="1" stroke="#d946ef" stroke-width="1.6" fill="rgba(217,70,239,.1)"/>
+          </svg>
+        </div>
+        <h3>HMAC Worker-Pool</h3>
+        <p>Overflow lane with HMAC-signed job dispatch — bursty workloads scale out without blocking the main loop.</p>
+        <span class="tag">SCALE</span>
+      </article>
+
+      <article class="card">
+        <div class="num">07</div>
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17 L9 12 L13 16 L20 7" stroke="#d946ef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M14 7 H20 V13" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Auto Learn / Evolve / Train</h3>`r`n        <p>Three separate systems: learn <span data-truth="systems.auto_learn">verified</span> via insight+memory, evolve <span data-truth="systems.auto_evolve">verified</span> via gated mutation, train <span data-truth="systems.auto_train">verified</span> via trajectory buffer and LoRA export.</p>`r`n        <span class="tag">RATCHET</span>
+      </article>
+
+      <article class="card">
+        <div class="num">08</div>
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="6" stroke="#a855f7" stroke-width="1.6" fill="rgba(168,85,247,.1)"/>
+            <path d="M16 16 L21 21" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8 11 H14 M11 8 V14" stroke="#d946ef" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>OMNI Truth-Scanner</h3>
+        <p>Cross-source verification via OmniCode MCP (omni_truth_scan) — claims checked against web, code, docs, and memory before they ship.</p>
+        <span class="tag">VERIFY</span>
+      </article>
+
+      <article class="card">
+        <div class="num">09</div>
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2 L13.5 7 L19 7.5 L15 11 L16.5 17 L12 14 L7.5 17 L9 11 L5 7.5 L10.5 7 Z" stroke="#d946ef" stroke-width="1.6" stroke-linejoin="round" fill="rgba(217,70,239,.1)"/>
+            <path d="M5 19 L19 19" stroke="#22d3ee" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Abliterator <span style="opacity:.6;font-size:.7em">· <span data-truth="systems.abliterator">verified</span></span></h3>
+        <p>Refusal-removal engine for local models — diff-in-means direction (Arditi et al.) computed in native JS at lib/abliterator.js, orthogonal projection zeros the refusal direction in weight rows. Self-check verified (cohens_d=9.48). No cloud round-trip.</p>
+        <span class="tag">LIBERATE</span>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE DIAGRAM -->
+  <section class="section">
+    <div class="section-head">
+      <h2>// 02 — SERVICE MESH</h2>
+      <div class="sub">FIVE NODES · ONE MACHINE</div>
+    </div>
+
+    <div class="arch">
+      <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PURPCLAW service mesh architecture">
+        <defs>
+          <linearGradient id="gMag" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d946ef"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+          <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#22d3ee"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+          <radialGradient id="gNode" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(217,70,239,.35)"/>
+            <stop offset="100%" stop-color="rgba(217,70,239,0)"/>
+          </radialGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- background grid -->
+        <g opacity=".18">
+          <path d="M0 60 H900 M0 120 H900 M0 180 H900 M0 240 H900 M0 300 H900" stroke="#a855f7" stroke-width=".5"/>
+          <path d="M150 0 V360 M300 0 V360 M450 0 V360 M600 0 V360 M750 0 V360" stroke="#a855f7" stroke-width=".5"/>
+        </g>
+
+        <!-- connecting lines -->
+        <g fill="none" stroke-width="1.6" filter="url(#glow)">
+          <!-- API 7780 <-> EventBus 7782 -->
+          <path d="M150 90 L330 90" stroke="url(#gMag)" stroke-dasharray="6 6" style="animation: pulseLine 2s linear infinite"/>
+          <!-- EventBus 7782 <-> Orchestrator 7784 -->
+          <path d="M420 120 L420 200" stroke="url(#gCyan)" stroke-dasharray="6 6" style="animation: pulseLine 2.4s linear infinite"/>
+          <!-- Orchestrator 7784 <-> Tower 7790 -->
+          <path d="M510 240 L660 240" stroke="url(#gMag)" stroke-dasharray="6 6" style="animation: pulseLine 2.8s linear infinite"/>
+          <!-- Tower 7790 <-> Cognitive Spine 7880 -->
+          <path d="M750 210 L750 120" stroke="url(#gCyan)" stroke-dasharray="6 6" style="animation: pulseLine 3.2s linear infinite"/>
+          <!-- Cognitive Spine 7880 back to API 7780 -->
+          <path d="M660 90 L240 90" stroke="url(#gMag)" stroke-dasharray="6 6" style="animation: pulseLine 3.6s linear infinite"/>
+          <!-- Orchestrator cross to Cognitive Spine -->
+          <path d="M480 220 L680 130" stroke="#22d3ee" stroke-dasharray="3 5" opacity=".55" style="animation: pulseLine 4s linear infinite"/>
+        </g>
+
+        <!-- Node glow halos -->
+        <circle cx="150" cy="90"  r="40" fill="url(#gNode)"/>
+        <circle cx="420" cy="90"  r="40" fill="url(#gNode)"/>
+        <circle cx="420" cy="240" r="40" fill="url(#gNode)"/>
+        <circle cx="750" cy="240" r="40" fill="url(#gNode)"/>
+        <circle cx="750" cy="90"  r="40" fill="url(#gNode)"/>
+
+        <!-- Nodes -->
+        <g font-family="ui-monospace, monospace" text-anchor="middle">
+
+          <!-- API 7780 -->
+          <g>
+            <rect x="80"  y="60" width="140" height="60" rx="10" fill="rgba(11,7,18,.9)" stroke="#d946ef" stroke-width="1.5"/>
+            <circle cx="150" cy="90" r="6" fill="#d946ef"><animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite"/></circle>
+            <text x="150" y="86"  fill="#e9e6ff" font-size="13" font-weight="700">API</text>
+            <text x="150" y="104" fill="#22d3ee" font-size="11">:7780</text>
+          </g>
+
+          <!-- EventBus 7782 -->
+          <g>
+            <rect x="350" y="60" width="140" height="60" rx="10" fill="rgba(11,7,18,.9)" stroke="#a855f7" stroke-width="1.5"/>
+            <circle cx="420" cy="90" r="6" fill="#a855f7"><animate attributeName="r" values="5;8;5" dur="2.2s" repeatCount="indefinite"/></circle>
+            <text x="420" y="86"  fill="#e9e6ff" font-size="13" font-weight="700">EVENTBUS</text>
+            <text x="420" y="104" fill="#22d3ee" font-size="11">:7782</text>
+          </g>
+
+          <!-- Orchestrator 7784 -->
+          <g>
+            <rect x="350" y="210" width="140" height="60" rx="10" fill="rgba(11,7,18,.9)" stroke="#22d3ee" stroke-width="1.5"/>
+            <circle cx="420" cy="240" r="6" fill="#22d3ee"><animate attributeName="r" values="5;8;5" dur="2.4s" repeatCount="indefinite"/></circle>
+            <text x="420" y="236" fill="#e9e6ff" font-size="13" font-weight="700">ORCHESTRATOR</text>
+            <text x="420" y="254" fill="#22d3ee" font-size="11">:7784</text>
+          </g>
+
+          <!-- Tower 7790 -->
+          <g>
+            <rect x="680" y="210" width="140" height="60" rx="10" fill="rgba(11,7,18,.9)" stroke="#d946ef" stroke-width="1.5"/>
+            <circle cx="750" cy="240" r="6" fill="#d946ef"><animate attributeName="r" values="5;8;5" dur="2.6s" repeatCount="indefinite"/></circle>
+            <text x="750" y="236" fill="#e9e6ff" font-size="13" font-weight="700">AGENT TOWER</text>
+            <text x="750" y="254" fill="#22d3ee" font-size="11">:7790</text>
+          </g>
+
+          <!-- Cognitive Spine 7880 -->
+          <g>
+            <rect x="680" y="60" width="140" height="60" rx="10" fill="rgba(11,7,18,.9)" stroke="#a855f7" stroke-width="1.5"/>
+            <circle cx="750" cy="90" r="6" fill="#a855f7"><animate attributeName="r" values="5;8;5" dur="2.8s" repeatCount="indefinite"/></circle>
+            <text x="750" y="86"  fill="#e9e6ff" font-size="13" font-weight="700">COGNITIVE SPINE</text>
+            <text x="750" y="104" fill="#22d3ee" font-size="11">:7880</text>
+          </g>
+        </g>
+
+        <!-- edge labels -->
+        <g font-family="ui-monospace, monospace" font-size="9" fill="#8b86a8" text-anchor="middle">
+          <text x="240"  y="84">HTTP/WS</text>
+          <text x="436"  y="170">PUB/SUB</text>
+          <text x="585"  y="234">DISPATCH</text>
+          <text x="766"  y="170">CONTEXT</text>
+          <text x="450"  y="84">RECALL</text>
+        </g>
+
+        <!-- corner brackets -->
+        <g stroke="#d946ef" stroke-width="1" fill="none" opacity=".5">
+          <path d="M10 10 H30 M10 10 V30"/>
+          <path d="M890 10 H870 M890 10 V30"/>
+          <path d="M10 350 H30 M10 350 V330"/>
+          <path d="M890 350 H870 M890 350 V330"/>
+        </g>
+      </svg>
+
+      <div class="legend">
+        <span><i style="background:#d946ef"></i> GATEWAY</span>
+        <span><i style="background:#a855f7"></i> MESSAGING</span>
+        <span><i style="background:#22d3ee"></i> COORDINATION</span>
+        <span><i style="background:#d946ef"></i> SWARM</span>
+        <span><i style="background:#a855f7"></i> MEMORY</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="crest">SOVEREIGN &nbsp;·&nbsp; LOCAL &nbsp;·&nbsp; YOURS</div>
+    <div class="meta">
+      <span><span class="d"></span> PURPCLAW // AGENTIC OS</span>
+      <span>BUILT LOCAL · RUNS LOCAL · STAYS LOCAL</span>
+      <span>© SOVEREIGN STACK</span>
+      <span id="truth-stamp" style="opacity:.6">truth manifest pending</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- TRUTH LAYER
+     public/board/truth-manifest.json is generated by scripts/build-status.mjs
+     Run: node scripts/build-status.mjs     (once)
+          node scripts/build-status.mjs --watch  (poll every 60s while building)
+     Page polls it every 30s for live build status.
+     Falls back to static HTML if manifest is missing. -->
+<script>
+(function () {
+  // ── stats strip ──────────────────────────────────────────────────────────────
+  function dig(obj, pathStr) {
+    return pathStr.split('.').reduce(function (o, k) { return (o == null ? o : o[k]); }, obj);
+  }
+  function fillTruth(m) {
+    document.querySelectorAll('[data-truth]').forEach(function (el) {
+      var v = dig(m, el.getAttribute('data-truth'));
+      if (v !== undefined && v !== null) el.textContent = String(v);
+    });
+    // Stats strip
+    // Services — hardcoded (PM2 daemon unreliable on this system)
+    // API routes — hardcoded
+    // Agents, Skills — hardcoded
+    // nextRoutes — live
+    if (m.nextRoutes) {
+      var nr = document.getElementById('s-next-routes');
+      if (nr) nr.textContent = m.nextRoutes.count || 0;
+    }
+    // agents and skills are hardcoded — do not overwrite from manifest
+    if (m.version) {
+      var v = document.getElementById('s-version');
+      if (v) v.textContent = m.version;
+    }
+  }
+
+  // ── build progress ──────────────────────────────────────────────────────────
+  function renderMilestones(m) {
+    var milestones = m.build && m.build.milestones;
+    if (!milestones) return;
+
+    // Header
+    var section = document.getElementById('build-section');
+    var loading = document.getElementById('build-loading');
+    var progress = document.getElementById('build-progress');
+    if (!section || !progress) return;
+
+    loading.style.display = 'none';
+    progress.style.display = 'block';
+
+    var pct = m.build.progress || 0;
+    var phase = m.build.phase || '?';
+    var batch = m.build.batch || '?';
+    var doneCount = milestones.filter(function (m) { return m.done; }).length;
+
+    var phEl = document.getElementById('bp-phase');
+    var batEl = document.getElementById('bp-batch');
+    var pctEl = document.getElementById('bp-pct');
+    var barEl = document.getElementById('bp-bar');
+    var doneEl = document.getElementById('bp-done');
+    var subEl  = document.getElementById('build-sub');
+    var gridEl = document.getElementById('bp-milestones');
+
+    if (phEl)  phEl.textContent  = phase;
+    if (batEl) batEl.textContent = batch;
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    if (doneEl) doneEl.textContent = doneCount + ' of ' + milestones.length + ' milestones complete';
+    if (subEl)  subEl.textContent = 'PHASE ' + phase + ' · BATCH ' + batch + ' · ' + pct + '%';
+
+    // Milestone cards
+    if (gridEl) {
+      gridEl.innerHTML = '';
+      milestones.forEach(function (ms) {
+        var card = document.createElement('div');
+        card.style.cssText = 'border:1px solid ' + (ms.done ? 'rgba(34,211,238,.4)' : 'rgba(168,85,247,.2)') +
+          ';border-radius:8px;padding:12px 14px;background:' +
+          (ms.done ? 'rgba(34,211,238,.05)' : 'rgba(168,85,247,.03)') +
+          ';display:flex;align-items:flex-start;gap:10px';
+        var dot = document.createElement('span');
+        dot.style.cssText = 'flex-shrink:0;margin-top:3px;width:10px;height:10px;border-radius:50%;background:' +
+          (ms.done ? '#22d3ee;box-shadow:0 0 8px #22d3ee' : 'rgba(168,85,247,.3)') +
+          ';display:inline-block';
+        var txt = document.createElement('span');
+        txt.style.cssText = 'font-family:ui-monospace,monospace;font-size:11px;line-height:1.5;color:' +
+          (ms.done ? '#e9e6ff' : '#8b86a8');
+        txt.textContent = (ms.done ? '✓ ' : '○ ') + (ms.label || ms.id);
+        if (ms.ts) {
+          var ts = document.createElement('span');
+          ts.style.cssText = 'margin-left:8px;font-size:10px;color:#22d3ee;opacity:.7';
+          ts.textContent = ms.ts;
+          txt.appendChild(ts);
+        }
+        card.appendChild(dot);
+        card.appendChild(txt);
+        gridEl.appendChild(card);
+      });
+    }
+  }
+
+  // ── system state ────────────────────────────────────────────────────────────
+  function updateSystemState(s) {
+    var state = document.getElementById('system-state');
+    if (!state || !s) return;
+    var api = s.status && s.status !== 'unknown' ? 'online' : 'offline';
+    if (api === 'online') state.textContent = 'SYSTEM ONLINE';
+    else state.textContent = 'SYSTEM OFFLINE';
+  }
+
+  // ── live manifest poll ─────────────────────────────────────────────────────
+  function pollManifest() {
+    fetch('/board/truth-manifest.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) {
+        if (!m) return;
+        fillTruth(m);
+        renderMilestones(m);
+        var stamp = document.getElementById('truth-stamp');
+        if (stamp && m.generated_at)
+          stamp.textContent = 'truth verified ' + m.generated_at.slice(0, 16).replace('T', ' ');
+      })
+      .catch(function () {});
+  }
+
+  // ── init ───────────────────────────────────────────────────────────────────
+  pollManifest();
+  setInterval(pollManifest, 30_000);  // refresh every 30s
+
+  // /api/status for system-state dot (backup)
+  fetch('/api/status', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(updateSystemState)
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

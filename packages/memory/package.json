@@ -1,0 +1,17 @@
+{
+  "name": "@purpclaw/memory",
+  "version": "1.0.0",
+  "description": "PurpClaw canonical seven-layer memory system — Phase 1 contract, gateway, adapters, and context assembler.",
+  "main": "gateway/index.js",
+  "files": [
+    "contract/",
+    "gateway/",
+    "context/",
+    "policy/",
+    "adapters.js"
+  ],
+  "keywords": ["purpclaw", "memory", "cognitive", "seven-layers", "episodic", "semantic", "procedural", "symbolic", "temporal", "counterfactual", "affective"],
+  "phase": 1,
+  "layers": ["episodic", "semantic", "procedural", "symbolic", "temporal", "counterfactual", "affective"],
+  "dependencies": {}
+}

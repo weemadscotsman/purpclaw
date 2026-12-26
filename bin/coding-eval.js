@@ -35,7 +35,7 @@ const http = require('http');
 const DEFAULT_REPO = 'E:/god folder/02_ACTIVE_PROJECTS/PURPCLAW';
 const DEFAULT_DATA = 'E:/god folder/02_ACTIVE_PROJECTS/PURPCLAW/agent_work/eval-data/nex-coding-eval';
 const DEFAULT_OUT = 'E:/god folder/02_ACTIVE_PROJECTS/PURPCLAW/agent_work/coding-eval';
-const DEFAULT_API = 'http://127.0.0.1:3030/api/chat';
+const DEFAULT_API = 'http://127.0.0.1:3000/api/chat'; // Next serves /api/chat on WEB_UI (3000); 3030 never listened
 
 function parseArgs(args) {
   const opts = { limit: null, tasks: null, model: null, timeout: 120000, output: DEFAULT_OUT, data: DEFAULT_DATA, api: DEFAULT_API, dryRun: false, verbose: false, resume: false };

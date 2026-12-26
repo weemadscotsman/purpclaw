@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<title>Parity Sprint Board</title>
+<style>
+  body { background:#0d0d0d; color:#e0e0e0; font-family:monospace; margin:0; padding:16px; }
+  h1 { color:#c084fc; font-size:16px; margin:0 0 16px; }
+  h2 { color:#818cf8; font-size:13px; margin:16px 0 8px; border-bottom:1px solid #2a2a3a; padding-bottom:4px; }
+  .stats { display:flex; gap:16px; margin-bottom:16px; }
+  .stat { background:#1a1a2e; padding:12px 16px; border-radius:6px; }
+  .stat-val { font-size:24px; color:#c084fc; }
+  .stat-label { font-size:11px; color:#888; margin-top:4px; }
+  .ok { color:#6fec7a }
+  .err { color:#ff6b6b }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; padding:6px 8px; font-size:11px; color:#666; border-bottom:1px solid #2a2a3a; }
+  tr:hover { background:#1a1a2e }
+  .footer { margin-top:24px; font-size:10px; color:#444; }
+  .badge-done     { background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px }
+  .badge-progress { background:#3d2e00;color:#f5c842;padding:2px 8px;border-radius:4px;font-size:11px }
+  .badge-blocked  { background:#3d0000;color:#ff6b6b;padding:2px 8px;border-radius:4px;font-size:11px }
+  .badge-todo     { background:#1a1a2e;color:#8888aa;padding:2px 8px;border-radius:4px;font-size:11px }
+</style>
+</head><body>
+<h1> PURPCLAW PARITY SPRINT</h1>
+<p>Working status only. Completion authority: docs/parity/CANONICAL_PARITY_PRIORITY.md</p>
+<div class="stats">
+  <div class="stat"><div class="stat-val">20<span style="font-size:14px;color:#888">/20</span></div><div class="stat-label">PARITY ITEMS DONE</div></div>
+  <div class="stat"><div class="stat-val err">0<span style="font-size:14px;color:#888">/0</span></div><div class="stat-label">SMOKE TESTS PASSING</div></div>
+  <div class="stat"><div class="stat-val err">10<span style="font-size:14px;color:#888">/12</span></div><div class="stat-label">SERVICES ONLINE</div></div>
+  <div class="stat"><div class="stat-val ok">0</div><div class="stat-label">BLOCKED ITEMS</div></div>
+  <div class="stat"><div class="stat-val" style="color:#f5c842">0</div><div class="stat-label">IN PROGRESS</div></div>
+</div>
+
+<h2>PRIORITY ITEMS</h2>
+<table>
+  <tr><th>#</th><th>ITEM</th><th>STATUS</th><th>OWNER</th><th>TRANCHE</th></tr>
+  
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">1</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw models --compare</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-B</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">parity</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">2</td>
+      <td style="padding:4px 8px;font-size:13px">multi-provider fan-out</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-B</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">parity</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">3</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw init + per-repo config</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-B</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">parity</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">4</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw exec -- (non-interactive)</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-A</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">parity</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">5</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw ask --image</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-A</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">parity</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">6</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw ask --search</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-A</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">parity</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">7</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw permissions</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-A</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">parity</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">8</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw mcp (user servers)</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-C</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">parity</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">9</td>
+      <td style="padding:4px 8px;font-size:13px">cognitive spine surfacing</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">HARDEN-A</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">hardening</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">10</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw review audit</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-C</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">hardening</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">11</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw watch</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">PARITY-C</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">hardening</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">12</td>
+      <td style="padding:4px 8px;font-size:13px">proof ledger UI</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">DIFF-A</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">differentiate</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">13</td>
+      <td style="padding:4px 8px;font-size:13px">abliterator panel</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">DIFF-A</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">differentiate</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">14</td>
+      <td style="padding:4px 8px;font-size:13px">training buffer CLI</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">DIFF-B</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">differentiate</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">15</td>
+      <td style="padding:4px 8px;font-size:13px">purpclaw schedule (native cron)</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">DIFF-B</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">differentiate</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">16</td>
+      <td style="padding:4px 8px;font-size:13px">code execution sandbox</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">DIFF-C</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">differentiate</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">17</td>
+      <td style="padding:4px 8px;font-size:13px">Data Harvester E: drive</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">MOAT-A</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">moat</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">18</td>
+      <td style="padding:4px 8px;font-size:13px">skill marketplace</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">MOAT-B</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">moat</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">19</td>
+      <td style="padding:4px 8px;font-size:13px">council mode CLI</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">MOAT-B</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">moat</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">20</td>
+      <td style="padding:4px 8px;font-size:13px">multi-provider cost arbitrage</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">MOAT-C</td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">moat</td>
+    </tr>
+</table>
+
+<h2>AGENT LANES (10)</h2>
+<table>
+  <tr><th>LANE</th><th>FOCUS</th><th>STATUS</th><th>AGENT ID</th></tr>
+  
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">PARITY-A</td>
+      <td style="padding:4px 8px;font-size:13px">exec --image --search --permissions</td>
+      <td style="padding:4px 8px"><span style="background:#1a1a2e;color:#666688;padding:2px 8px;border-radius:4px;font-size:11px">pending</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">PARITY-B</td>
+      <td style="padding:4px 8px;font-size:13px">models --compare + fan-out + init</td>
+      <td style="padding:4px 8px"><span style="background:#1a1a2e;color:#666688;padding:2px 8px;border-radius:4px;font-size:11px">pending</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">PARITY-C</td>
+      <td style="padding:4px 8px;font-size:13px">mcp + review audit + watch</td>
+      <td style="padding:4px 8px"><span style="background:#1a1a2e;color:#666688;padding:2px 8px;border-radius:4px;font-size:11px">pending</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">HARDEN-A</td>
+      <td style="padding:4px 8px;font-size:13px">cognitive spine surfacing</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">DIFF-A</td>
+      <td style="padding:4px 8px;font-size:13px">proof ledger UI + abliterator panel</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">DIFF-B</td>
+      <td style="padding:4px 8px;font-size:13px">training buffer CLI + schedule</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">DIFF-C</td>
+      <td style="padding:4px 8px;font-size:13px">code execution sandbox</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">MOAT-A</td>
+      <td style="padding:4px 8px;font-size:13px">Data Harvester</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">MOAT-B</td>
+      <td style="padding:4px 8px;font-size:13px">skill marketplace</td>
+      <td style="padding:4px 8px"><span style="background:#1a4d2e;color:#6fec7a;padding:2px 8px;border-radius:4px;font-size:11px">done</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+    <tr>
+      <td style="padding:4px 8px;font-size:12px;color:#aaa">MOAT-C</td>
+      <td style="padding:4px 8px;font-size:13px">council mode + cost arbitrage</td>
+      <td style="padding:4px 8px"><span style="background:#1a1a2e;color:#666688;padding:2px 8px;border-radius:4px;font-size:11px">pending</span></td>
+      <td style="padding:4px 8px;font-size:11px;color:#888">—</td>
+    </tr>
+</table>
+
+<div class="footer">
+  Updated: 2026-07-30T00:22:43.252Z | Source: docs/parity/SPRINT_STATUS.json | Script: scripts/parity-build-status.mjs<br/>
+  Sprint doc: docs/PARITY_BLIND_CRITIC.md | Canonical: docs/parity/CANONICAL_PARITY_PRIORITY.md
+</div>
+</body></html>
