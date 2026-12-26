@@ -42,7 +42,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: npm ci
       - run: node --check bin/purpclaw.js && node --check apps/tui/main.js && node --check apps/cli/harness.js
       - run: npm test
@@ -57,10 +57,14 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: node --check apps/desktop/main.js && node --check apps/desktop/preload.js
-      - run: npm install --prefix apps/desktop --no-audit
-      - run: npx --yes @electron/packager@18.3.6 apps/desktop PURP --platform=win32 --arch=x64 --out=preview --prune=true
+      - name: Package the standalone shell without the monorepo dependency tree
+        run: |
+          New-Item -ItemType Directory -Path shell
+          Copy-Item apps/desktop/main.js,apps/desktop/preload.js,apps/desktop/index.html,apps/desktop/package.json -Destination shell
+          npx --yes @electron/packager@18.3.6 shell PURP --electron-version=33.4.11 --platform=win32 --arch=x64 --out=preview --no-prune
+          if (!(Test-Path preview/PURP-win32-x64/PURP.exe)) { throw "Missing PURP.exe" }
       - uses: actions/upload-artifact@v4
         with:
           name: windows-preview
