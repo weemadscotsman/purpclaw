@@ -95,6 +95,8 @@ function FlyoutOption({ active, onClick, children, tone }: {
 // ═════════════════════════════════════════════════════════════════════════════
 
 export interface ComposerInputProps {
+  onNewChat?: () => void;
+  sessionLabel?: string;
   // State
   composerMode: ComposerMode;
   setComposerMode: (m: ComposerMode) => void;
@@ -265,6 +267,13 @@ export function ComposerInput(props: ComposerInputProps) {
   return (
     <div ref={containerRef} className="shrink-0 border-t border-white/6 bg-black/60 px-4 pt-2 pb-2.5">
 
+      {props.onNewChat && (
+        <div className="mb-2 flex items-center gap-2 text-xs">
+          <span className="min-w-0 flex-1 truncate text-white/70">{props.sessionLabel || 'New conversation'}</span>
+          <button type="button" className="rounded px-2 py-1 text-purple-200 hover:bg-white/10"
+            onClick={props.onNewChat}>+ New chat</button>
+        </div>
+      )}
       {/* ── Active Context Strip (collapsible, above textbox) ─────────── */}
       {(attachments.length > 0 || contextExpanded) && (
         <div className="mb-2 context-panel-enter">

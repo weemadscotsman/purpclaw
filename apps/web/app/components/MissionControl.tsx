@@ -627,7 +627,7 @@ function FloatingTabRail({ openDrawer, onToggle, data, onMochiToggle, mochiOpen 
   onMochiToggle: () => void;
   mochiOpen: boolean;
 }) {
-  const [hovered, setHovered] = useState<TabId | null>(() => TABS.find(t => t.id === initialTab)?.id ?? null);
+  const [hovered, setHovered] = useState<TabId | null>(null);
   const stages: Tab['stage'][] = ['start', 'build', 'observe', 'control'];
   const stageColors: Record<Tab['stage'], string> = {
     start:   'text-cyan-400',
