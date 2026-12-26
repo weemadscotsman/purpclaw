@@ -1,1 +1,3 @@
-export { POST, dynamic, runtime } from '../bundles/route';
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+export { POST } from '../bundles/route';

@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "paths": { "@/*": ["../../*"] },
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx"
+  },
+  "include": ["next-env.d.ts", ".next/types/**/*.ts", "app/**/*.ts", "app/**/*.tsx", "components/**/*.tsx"],
+  "exclude": ["node_modules"]
+}

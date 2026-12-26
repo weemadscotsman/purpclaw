@@ -58,7 +58,7 @@
   ],
   "scripts": {
     "dev": "next dev apps/web",
-    "build": "next build apps/web",
+    "build": "next build apps/web --webpack",
     "start": "next start apps/web",
     "cli": "node bin/purpclaw.js",
     "pm2:start": "pm2 start ecosystem.config.js",

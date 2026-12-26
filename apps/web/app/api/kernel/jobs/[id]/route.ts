@@ -20,7 +20,7 @@ function kernel() {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const { getApiHarnessKernel } = require('../../../../../../../lib/api-harness-kernel.js');
   // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const swarmCoordinator = require('../../../../../swarm_coordinator.js');
+  const swarmCoordinator = require('../../../../../../../swarm_coordinator.js');
   return getApiHarnessKernel({ rootDir: process.cwd(), swarmCoordinator });
 }
 

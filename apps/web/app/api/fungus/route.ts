@@ -1,1 +1,3 @@
-export { GET, POST, dynamic, runtime } from '../mycelium/route';
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+export { GET, POST } from '../mycelium/route';

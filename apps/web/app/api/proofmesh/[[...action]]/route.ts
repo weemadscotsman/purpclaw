@@ -3,8 +3,15 @@ import { NextRequest, NextResponse } from 'next/server';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
 async function service() {
-  return import('../../../../lib/proofmesh/market-lab.mjs');
+  const cwd = process.cwd().replaceAll('\\', '/');
+  const entry = resolve(cwd, cwd.endsWith('/apps/web') ? '../..' : '.', 'lib/proofmesh/market-lab.mjs');
+  if (!existsSync(entry)) return null;
+  return import(/* webpackIgnore: true */ pathToFileURL(entry).href);
 }
 
 function actionName(parts: string[] | undefined) {
@@ -16,6 +23,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ action?: st
     const { action } = await ctx.params;
     const name = actionName(action) || 'state';
     const lab = await service();
+    if (!lab) return NextResponse.json({ error: 'Market Lab is not installed' }, { status: 503 });
 
     if (name === 'state' || name === 'export') {
       return NextResponse.json(lab.currentState(), { headers: { 'Cache-Control': 'no-store' } });
@@ -39,6 +47,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ action?: s
     const name = actionName(action);
     const body = await req.json().catch(() => ({}));
     const lab = await service();
+    if (!lab) return NextResponse.json({ error: 'Market Lab is not installed' }, { status: 503 });
     return NextResponse.json(lab.action(name, body), { headers: { 'Cache-Control': 'no-store' } });
   } catch (error: unknown) {
     return NextResponse.json({ error: error instanceof Error ? error.message : String(error) }, { status: 500 });
