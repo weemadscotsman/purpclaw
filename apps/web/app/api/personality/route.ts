@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
   // anyone on the LAN could disable task-derailment prevention or
   // dial spookiness to "absurd".
   const auth = checkOperator(req);
-  if (!auth.ok) return auth.response;
+  if (auth.ok === false) return auth.response;
   const limitado = checkRateLimit(req, 'personality', 30);
   if (limitado) return limitado;
   const reg = loadPersonality();

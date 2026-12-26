@@ -43,7 +43,7 @@ function terminal(env: any, httpStatus: number, extra: Record<string, unknown> =
 export async function POST(req: NextRequest) {
   // P0-3: operator auth + 10/min (research group spawns many sub-agents)
   const auth = checkOperator(req);
-  if (!auth.ok) return auth.response;
+  if (auth.ok === false) return auth.response;
   const limitado = checkRateLimit(req, 'research-group', 10);
   if (limitado) return limitado;
   let body: any = null;

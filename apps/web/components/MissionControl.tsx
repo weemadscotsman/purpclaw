@@ -12,22 +12,10 @@ export interface MissionInfo {
   progress: number;
   startedAt: string;
 }
-
-const MISSION_PLACEHOLDERS: MissionInfo[] = [
-  { id: 'm1', title: 'Chat Session', status: 'active', progress: 0, startedAt: new Date().toISOString() },
-  { id: 'm2', title: 'Council Podcast', status: 'paused', progress: 0, startedAt: '' },
-  { id: 'm3', title: 'Research Task', status: 'active', progress: 15, startedAt: '' },
-];
-
 export function MissionControl() {
-  const { missions, setMissions } = useMissionData();
+  const { delegationStatus } = useMissionData();
+  const missions = delegationStatus?.missions ?? [];
   const skin = getSavedSkin();
-
-  useEffect(() => {
-    if (missions && missions.length > 0) {
-      setMissions(missions);
-    }
-  }, [missions]);
 
   return (
     <div style={{
@@ -64,7 +52,6 @@ export function MissionControl() {
                 marginBottom: '4px',
                 cursor: 'pointer',
                 transition: 'background 0.15s',
-                ':hover': { background: m.status === 'active' ? '#18251d' : '#151210' },
               }}
             >
               <div style={{ fontWeight: 'bold', fontSize: '10px', color: '#88aacc', marginBottom: '2px' }}>
@@ -74,7 +61,7 @@ export function MissionControl() {
                 {m.status}
               </div>
               <div style={{ fontSize: '9px', color: '#667788' }}>
-                Progress: {Math.round(m.progress)}%
+                {m.owner} · {m.bytes} bytes
               </div>
             </div>
           ))}

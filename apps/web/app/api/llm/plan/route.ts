@@ -19,7 +19,7 @@ const API = process.env.PURPCLAW_API_URL || 'http://127.0.0.1:7780';
 export async function POST(req: NextRequest) {
   // P0-3: operator auth + 20/min (planning is a normal-cost operation)
   const auth = checkOperator(req);
-  if (!auth.ok) return auth.response;
+  if (auth.ok === false) return auth.response;
   const limitado = checkRateLimit(req, 'llm-plan', 20);
   if (limitado) return limitado;
   let raw = '{}';

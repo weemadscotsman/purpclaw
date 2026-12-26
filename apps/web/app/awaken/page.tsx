@@ -59,7 +59,7 @@ function TruthBadge({ state }: { state: string }) {
   return <span style={{ color: map[state] || map.unknown, fontFamily: 'monospace', fontSize: 12, fontWeight: 'bold' }}>{state.toUpperCase()}</span>;
 }
 
-function FeedCard({ title, items }: { title: string; items: string[] }) {
+function FeedCard({ title, items }: { title: string; items: React.ReactNode[] }) {
   return (
     <div style={{ background: '#080812', border: '1px solid #111133', borderRadius: 6, padding: '12px 16px', marginBottom: 12 }}>
       <div style={{ color: '#333355', fontSize: 10, fontFamily: 'monospace', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>{title}</div>

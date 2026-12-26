@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
   // R5 fix: ollama POST is a token-burn surface. Gate with operator auth
   // + 30/min rate limit so a LAN caller can't burn local CPU/GPU.
   const auth = checkOperator(req);
-  if (!auth.ok) return auth.response;
+  if (auth.ok === false) return auth.response;
   const limitado = checkRateLimit(req, 'ollama', 30);
   if (limitado) return limitado;
   let body: any;

@@ -1,7 +1,7 @@
 // Agent Tower — sidebar registry of all agents with their current status
 // PurpClaw 2026-09-01 recovery from WON archive integration
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useMissionData } from '../app/hooks/useMissionData';
 import { getSavedSkin } from '../app/ui-shells/03-purple-dawn/SkinToggle';
 import { MissionData } from '../app/hooks/useMissionData';
@@ -17,44 +17,18 @@ export interface TowerAgent {
   name: string;
   role: string;
   division: string;
-  status: 'online' | 'offline' | 'busy' | 'error';
+  status: MissionData['agents'][number]['status'];
   metadata?: Record<string, any>;
 }
 
-const AGENT_PLACEHOLDERS: TowerAgent[] = [
-  { id: 'planner', name: 'Planner', role: 'Strategist', division: 'Core', status: 'online' },
-  { id: 'builder', name: 'Builder', role: 'Executor', division: 'Core', status: 'online' },
-  { id: 'counsel', name: 'Counsel', role: 'Advisor', division: 'Core', status: 'online' },
-  { id: 'forge', name: 'Forge', role: 'Builder', division: 'Skills', status: 'online' },
-  { id: 'guardian', name: 'Guardian', role: 'Protector', division: 'Security', status: 'online' },
-];
 
 export function AgentTower() {
-  const { agents, setAgents } = useMissionData();
-  const [state, setState] = useState<TowerAgent[]>(AGENT_PLACEHOLDERS);
+  const { agents } = useMissionData();
   const skin = getSavedSkin();
-
-  useEffect(() => {
-    if (agents && agents.length > 0) {
-      setAgents(agents.map((a: any) => ({
-        id: a.id || a.name?.toLowerCase() || 'agent',
-        name: a.name || a.id || 'Unnamed',
-        role: a.role || 'Specialist',
-        division: a.division || 'Unknown',
-        status: a.status || 'online',
-      })));
-    }
-  }, [agents]);
-
-  const interval = setInterval(() => {
-    setState(prev => prev.map(a => {
-      const matching = agents.find(x => x.id === a.id);
-      if (matching) {
-        return { ...a, status: matching.status || 'online' };
-      }
-      return a;
-    }));
-  }, 15000);
+  const state: TowerAgent[] = agents.map(a => ({
+    id: a.id, name: a.name, role: a.role, division: a.division,
+    status: a.status,
+  }));
 
   return (
     <div style={{
@@ -84,20 +58,19 @@ export function AgentTower() {
             <div
               key={agent.id}
               style={{
-                background: agent.status === 'online' ? '#1a2230' : '#2a1a10',
-                border: `1px solid ${agent.status === 'online' ? '#334455' : '#442222'}`,
+                background: agent.status !== 'error' ? '#1a2230' : '#2a1a10',
+                border: `1px solid ${agent.status !== 'error' ? '#334455' : '#442222'}`,
                 borderRadius: '6px',
                 padding: '8px 4px',
                 marginBottom: '4px',
                 cursor: 'pointer',
                 transition: 'background 0.15s',
-                ':hover': { background: agent.status === 'online' ? '#202a38' : '#301a10' },
               }}
             >
               <div style={{ fontWeight: 'bold', fontSize: '10px', color: '#88aabb', marginBottom: '2px' }}>
                 {agent.name}
               </div>
-              <div style={{ fontSize: '9px', color: agent.status === 'online' ? '#66aa88' : '#ff8888' }}>
+              <div style={{ fontSize: '9px', color: agent.status !== 'error' ? '#66aa88' : '#ff8888' }}>
                 {agent.status}
               </div>
               <div style={{ fontSize: '9px', color: '#667788' }}>

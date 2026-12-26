@@ -251,8 +251,8 @@ function OperatorSessionSelector() {
   );
 }
 
-export function MissionControl({ data }: { data: MissionData }) {
-  const [openDrawer, setOpenDrawer] = useState<TabId | null>(null);
+export function MissionControl({ data, initialTab }: { data: MissionData; initialTab?: string | null }) {
+  const [openDrawer, setOpenDrawer] = useState<TabId | null>(() => TABS.find(t => t.id === initialTab)?.id ?? null);
   const [mochiFloatOpen, setMochiFloatOpen] = useState(false);
   // Do NOT auto-cover the live cockpit with the onboarding modal. It reads as a
   // static "widget page that isn't wired to anything" because it sits on top of
@@ -627,7 +627,7 @@ function FloatingTabRail({ openDrawer, onToggle, data, onMochiToggle, mochiOpen 
   onMochiToggle: () => void;
   mochiOpen: boolean;
 }) {
-  const [hovered, setHovered] = useState<TabId | null>(null);
+  const [hovered, setHovered] = useState<TabId | null>(() => TABS.find(t => t.id === initialTab)?.id ?? null);
   const stages: Tab['stage'][] = ['start', 'build', 'observe', 'control'];
   const stageColors: Record<Tab['stage'], string> = {
     start:   'text-cyan-400',

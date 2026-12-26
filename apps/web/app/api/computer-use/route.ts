@@ -44,7 +44,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const auth = checkOperator(req);
-  if (!auth.ok) return auth.response;
+  if (auth.ok === false) return auth.response;
   const limited = checkRateLimit(req, 'computer-use', 20);
   if (limited) return limited;
   try {

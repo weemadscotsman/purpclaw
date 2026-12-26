@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
   try {
     // B3: settings mutate runtime behavior incl. computerUse.mode — guard it.
     const auth = checkOperator(req);
-    if (!auth.ok) return auth.response;
+    if (auth.ok === false) return auth.response;
     const reg = registry();
     const body = await req.json().catch(() => null);
     if (!body) return NextResponse.json({ ok: false, error: 'invalid body' }, { status: 400 });

@@ -46,7 +46,6 @@ export function AgentWorkDock() {
               color: agent.pinned ? '#66cc88' : '#888888',
               cursor: 'pointer',
               transition: 'background 0.15s',
-              ':hover': { background: agent.pinned ? '#182518' : '#151510' },
             }}
           >
             <span style={{ fontWeight: 'bold' }}>{agent.name}</span>

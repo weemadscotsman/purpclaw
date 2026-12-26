@@ -35,7 +35,7 @@ function contract() {
 export async function POST(req: NextRequest) {
   // R5 fix: orchestrate forwards to :7784 which spawns workflows.
   const auth = checkOperator(req);
-  if (!auth.ok) return auth.response;
+  if (auth.ok === false) return auth.response;
   const limitado = checkRateLimit(req, 'orchestrate', 10);
   if (limitado) return limitado;
 

@@ -170,6 +170,7 @@ function ResearchPanel() {
   const allFiles = [...files];
   if (subFiles) {
     for (const [subDir, subFileList] of Object.entries(subFiles)) {
+      if (!Array.isArray(subFileList)) continue;
       for (const f of subFileList) {
         allFiles.push({ ...f, name: `${subDir}/${f.name}`, subDir });
       }

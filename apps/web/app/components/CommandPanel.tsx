@@ -289,13 +289,6 @@ export function MochiNarrator({ data, onNarratorReady }: { data: MissionData; on
     if (onNarratorReady) onNarratorReady(push);
   }, [onNarratorReady, push]);
 
-  // Sync sendMode: when active turn ends → reset to SEND automatically
-  useEffect(() => {
-    const at = (data as any)?.activeTurn;
-    if (!at?.active && sendMode !== 'SEND') {
-      setSendMode('SEND');
-    }
-  }, [(data as any)?.activeTurn?.active, sendMode, data]);
 
   const refreshMochi = useCallback(async () => {
     try {
@@ -531,7 +524,7 @@ type MemoryMode = 'off' | 'session' | 'project' | 'persistent';
 type ComposerSpeed = 'fast' | 'balanced' | 'deep';
 type IntelligenceLevel = 'low' | 'medium' | 'high' | 'extreme';
 type ProviderId = 'auto' | 'openai' | 'claude' | 'gemini' | 'deepseek' | 'kimi' | 'qwen' | 'local';
-type WorkspaceId = 'dreamforge' | 'omnicode' | 'gotham' | 'openclaw' | 'current' | 'custom';
+type WorkspaceId = 'dreamforge' | 'omnicode' | 'gotham' | 'purpclaw' | 'current' | 'custom';
 type AgentId = 'planner' | 'researcher' | 'builder' | 'security' | 'designer' | 'video' | 'audio' | 'custom';
 type OperatorContext = {
   composerMode: ComposerMode;
@@ -678,7 +671,7 @@ const WORKSPACES: { id: WorkspaceId; label: string }[] = [
   { id: 'dreamforge', label: 'DreamForge' },
   { id: 'omnicode', label: 'OmniCode' },
   { id: 'gotham', label: 'Gotham' },
-  { id: 'openclaw', label: 'OpenClaw' },
+  { id: 'purpclaw', label: 'PURPCLAW' },
   { id: 'current', label: 'Current Folder' },
   { id: 'custom', label: 'Custom Project' },
 ];
@@ -1121,6 +1114,13 @@ export function CommandPanel({ data }: { data: MissionData }) {
   const [launcherOpen, setLauncherOpen] = useState(false);
   // STEER / QUEUE / REPLACE — derived from active turn state
   const [sendMode, setSendMode] = useState<'SEND' | 'STEER' | 'QUEUE' | 'REPLACE'>('SEND');
+  // Sync sendMode: when active turn ends → reset to SEND automatically
+  useEffect(() => {
+    const at = (data as any)?.activeTurn;
+    if (!at?.active && sendMode !== 'SEND') {
+      setSendMode('SEND');
+    }
+  }, [(data as any)?.activeTurn?.active, sendMode, data]);
   // Group chat model selector — up to 6 models + the user
   // Default to 3 fastest models
   const [selectedModels, setSelectedModels] = useState<string[]>(FREE_MODELS.filter(m => m.fast).slice(0, 3).map(m => m.id));
@@ -2132,7 +2132,7 @@ export function CommandPanel({ data }: { data: MissionData }) {
     const json = await res.json();
     if (json.ok) {
       mochiReact('steer received — correcting current turn', 'alert');
-      push({ role: 'operator', content: `🟣 STEER · ${message}`, meta: 'current turn' });
+      push({ role: 'user', content: `🟣 STEER · ${message}`, meta: 'current turn' });
       setSendMode('STEER');
     } else {
       mochiReact(`steer failed: ${json.error}`, 'alert');
@@ -2148,7 +2148,7 @@ export function CommandPanel({ data }: { data: MissionData }) {
     const json = await res.json();
     if (json.ok) {
       mochiReact(`queued — runs after current turn (position ${json.position})`, 'happy');
-      push({ role: 'operator', content: `⏱ QUEUE · ${message}`, meta: `position ${json.position}` });
+      push({ role: 'user', content: `⏱ QUEUE · ${message}`, meta: `position ${json.position}` });
       setSendMode('QUEUE');
     } else {
       mochiReact(`queue failed: ${json.error}`, 'alert');
@@ -2164,7 +2164,7 @@ export function CommandPanel({ data }: { data: MissionData }) {
     const json = await res.json();
     if (json.ok) {
       mochiReact('replacing current task — stop and run new mission', 'alert');
-      push({ role: 'operator', content: `⚡ REPLACE · ${message}`, meta: `superseded ${json.supersededTurnId}` });
+      push({ role: 'user', content: `⚡ REPLACE · ${message}`, meta: `superseded ${json.supersededTurnId}` });
       setSendMode('REPLACE');
     } else {
       mochiReact(`replace failed: ${json.error}`, 'alert');
@@ -2430,7 +2430,7 @@ export function CommandPanel({ data }: { data: MissionData }) {
                     <div className="mt-2">
                       <ExecutionCapsule
                         runId={msg.runId}
-                        traceStats={msg.traceStats}
+                        inlineStats={msg.traceStats}
                         status={msg.pending ? undefined : (msg.toolCalls ? 'SUCCESS' : undefined)}
                         model={msg.model}
                       />

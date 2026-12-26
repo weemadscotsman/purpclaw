@@ -18,7 +18,7 @@ function token() {
 
 export async function POST(req: NextRequest) {
   const auth = checkOperator(req);
-  if (!auth.ok) return auth.response;
+  if (auth.ok === false) return auth.response;
   const limited = checkRateLimit(req, 'voice-command', 30);
   if (limited) return limited;
   try {
