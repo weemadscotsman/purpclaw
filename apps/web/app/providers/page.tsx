@@ -1,5 +1,6 @@
 'use client';
 
+import { CommunityDirectory } from './CommunityDirectory';
 import { useCallback, useEffect, useState } from 'react';
 
 type LaneCfg = {
@@ -81,6 +82,7 @@ export default function ProvidersPage() {
         </div>
         {msg && <div style={{ ...card, padding: '9px 14px', fontSize: 12.5, color: 'var(--text-secondary)' }}>{msg}</div>}
 
+        <CommunityDirectory />
         {/* ── Heartbeat pulse (read-only) ── */}
         <div style={{ ...card, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', borderColor: hb ? (hb.green ? '#34d39955' : '#fbbf2455') : 'var(--border-default)' }}>
           <span style={{ fontSize: 18, color: hb?.green ? '#34d399' : '#fbbf24' }}>{hb ? (hb.green ? '♥' : '✗') : '·'}</span>

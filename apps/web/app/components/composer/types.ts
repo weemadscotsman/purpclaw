@@ -11,7 +11,7 @@ export type MemoryMode = 'off' | 'session' | 'project' | 'persistent';
 export type ComposerSpeed = 'fast' | 'balanced' | 'deep';
 export type IntelligenceLevel = 'low' | 'medium' | 'high' | 'extreme';
 export type ProviderId = 'auto' | 'openai' | 'claude' | 'gemini' | 'deepseek' | 'kimi' | 'qwen' | 'local';
-export type WorkspaceId = 'dreamforge' | 'omnicode' | 'gotham' | 'purpclaw' | 'current' | 'custom';
+export type WorkspaceId = 'dreamforge' | 'omnicode' | 'gotham' | 'purpclaw' | 'openclaw' | 'current' | 'custom';
 export type AgentId = 'planner' | 'researcher' | 'builder' | 'security' | 'designer' | 'video' | 'audio' | 'custom';
 
 export type AgentStatus = 'idle' | 'working' | 'error' | 'completed';
@@ -109,6 +109,7 @@ export const WORKSPACES: { id: WorkspaceId; label: string }[] = [
   { id: 'omnicode', label: 'OmniCode' },
   { id: 'gotham', label: 'Gotham' },
   { id: 'purpclaw', label: 'PURPCLAW' },
+  { id: 'openclaw', label: 'OpenClaw' },
   { id: 'current', label: 'Current Folder' },
   { id: 'custom', label: 'Custom Project' },
 ];
