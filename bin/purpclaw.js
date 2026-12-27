@@ -31,6 +31,14 @@
 
 'use strict';
 
+// Local catalogue queries must not load credentials, start services or touch a model pin.
+if (require.main === module && ['model','tui'].includes(process.argv[2]) && process.argv[3] === 'community') {
+  const directory = require('../lib/commands/model');
+  if (process.argv[2] === 'tui') directory.terminal(process.argv.slice(4));
+  else console.log(directory.run(process.argv.slice(3)));
+  return;
+}
+
 const path  = require('path');
 const fs    = require('fs');
 const http  = require('http');
