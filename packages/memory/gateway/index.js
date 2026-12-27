@@ -38,7 +38,7 @@ class MemoryGateway {
   _initLayers() {
     const layerNames = Object.keys(LAYER_PATTERNS);
     for (const name of layerNames) {
-      this.layers[name] = new (require('../cognitive-spine/' + name))(this);
+      this.layers[name] = new (require('../cognitive-spine/' + name + '/index.js'))(this);
     }
     // Canonical-spine alias: views.js counts the layer as "affective";
     // both names share the affective-interaction implementation.

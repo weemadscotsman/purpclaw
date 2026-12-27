@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 export type ToastType = 'success' | 'error' | 'info';
 
@@ -16,18 +16,15 @@ interface ToastProps {
 }
 
 function Toast({ toast, onDismiss }: ToastProps) {
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
+  const [closing, setClosing] = useState(false);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    timerRef.current = setTimeout(() => onDismiss(toast.id), 3000);
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [toast.id, onDismiss]);
-
-  const colors: Record<ToastType, string> = {
-    success: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
-    error: 'border-rose-500/40 bg-rose-500/10 text-rose-400',
-    info: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400',
-  };
+    if (paused && !closing) return;
+    const delay = closing ? (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250)
+      : toast.type === 'error' ? 8000 : 4000;
+    const timer = setTimeout(() => closing ? onDismiss(toast.id) : setClosing(true), delay);
+    return () => clearTimeout(timer);
+  }, [toast.id, toast.type, onDismiss, closing, paused]);
 
   const icons: Record<ToastType, string> = {
     success: '✓',
@@ -36,15 +33,12 @@ function Toast({ toast, onDismiss }: ToastProps) {
   };
 
   return (
-    <div className={`flex items-center gap-3 px-4 py-3 rounded-lg border ${colors[toast.type]} animate-toast-in`}>
-      <span className="text-sm font-bold">{icons[toast.type]}</span>
-      <span className="text-xs font-mono">{toast.message}</span>
-      <button
-        onClick={() => onDismiss(toast.id)}
-        className="ml-2 text-white/30 hover:text-white/60 transition-colors"
-      >
-        ✕
-      </button>
+    <div className="purp-toast" data-type={toast.type} data-closing={closing}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <span aria-hidden="true">{icons[toast.type]}</span>
+      <span role={toast.type === 'error' ? 'alert' : 'status'}>{toast.message}</span>
+      <button type="button" aria-label="Dismiss notification" onClick={() => setClosing(true)}>×</button>
     </div>
   );
 }
@@ -57,7 +51,7 @@ interface ToastContainerProps {
 export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
   if (toasts.length === 0) return null;
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm">
+    <div className="purp-toast-stack">
       {toasts.map(t => (
         <Toast key={t.id} toast={t} onDismiss={onDismiss} />
       ))}
@@ -73,9 +67,9 @@ export function useToast() {
     setToasts(prev => [{ id, type, message }, ...prev.slice(0, 4)]);
   };
 
-  const dismissToast = (id: string) => {
+  const dismissToast = useCallback((id: string) => {
     setToasts(prev => prev.filter(t => t.id !== id));
-  };
+  }, []);
 
   return {
     toasts,

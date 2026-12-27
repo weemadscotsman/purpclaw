@@ -1,5 +1,8 @@
 'use client';
 
+import ToolCallBadge from '../components/ToolCallBadge';
+import { PendingReply } from '../components/PendingReply';
+import { receiptStream, type ToolReceipt } from '../lib/tool-receipts';
 import { useEffect, useRef, useState } from 'react';
 
 /**
@@ -28,6 +31,7 @@ interface ChatMessage {
   toolName?: string;
   toolArgs?: any;
   toolOk?: boolean;
+  receipt?: ToolReceipt;
   streaming?: boolean;
 }
 
@@ -103,7 +107,7 @@ export default function ChatPage() {
             ts: Date.now(),
             toolName: tc.function?.name || tc.name,
             toolArgs: tc.function?.arguments || tc.arguments,
-            toolOk: true,
+            receipt: receiptStream().finish([{ ...tc, tool: tc.tool || tc.function?.name || tc.name, args: tc.function?.arguments ?? tc.arguments ?? tc.args }])[0],
           })),
         ]);
       }
@@ -153,7 +157,7 @@ export default function ChatPage() {
             <div style={{ fontSize: 14 }}>type a prompt below. tokens + cost appear above.</div>
           </div>
         )}
-        {messages.map(m => (
+        {messages.map(m => m.receipt ? <div key={m.id} className="purp-tools"><ToolCallBadge {...m.receipt} /></div> : (
           <div key={m.id} style={{ marginBottom: 16, padding: 12, borderRadius: 6, background: m.role === 'user' ? '#0f1f2a' : m.role === 'tool' ? '#1a1a14' : '#0f0f17', border: '1px solid #1a1a2a' }}>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6, fontSize: 11, color: '#888' }}>
               <span style={{ color: m.role === 'user' ? '#4ade80' : m.role === 'tool' ? '#fbbf24' : '#60a5fa', fontWeight: 600 }}>
@@ -164,7 +168,7 @@ export default function ChatPage() {
               {m.toolOk === false && <span style={{ color: '#f87171' }}>✗</span>}
             </div>
             <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.5, fontSize: 14 }}>
-              {m.content || (m.streaming ? '...' : '(empty)')}
+              {m.content || (m.streaming ? <PendingReply text='Waiting for reply…' working={false} /> : '(empty)')}
             </div>
             {m.toolArgs && (
               <details style={{ marginTop: 8, fontSize: 11 }}>

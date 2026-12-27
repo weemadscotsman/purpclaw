@@ -1,0 +1,102 @@
+/* PURP activity surfaces. Timings adapted from the Transitions.dev free toast
+   and focus recipes. No WebGL, permanent paint loop or remote assets. */
+:root {
+  --purp-rise: cubic-bezier(.22,1,.36,1);
+  --purp-focus: #ccaaff;
+  --purp-aqua: #7be9dd;
+  --purp-fault: #ffa6ad;
+  --purp-panel: #16131f;
+}
+:where(button, a, summary, [role="button"], input, textarea, select):focus-visible,
+.purp-tools button:focus-visible, .purp-toast button:focus-visible {
+  outline: 2px solid var(--purp-focus);
+  outline-offset: 3px;
+}
+.cockpit-header::after {
+  content: ""; position:absolute; inset: auto 0 -1px; height:1px; pointer-events:none;
+  background: linear-gradient(100deg, transparent, #b58aff88 18%, transparent 40%, #67e8f933 92%, transparent);
+}
+.purp-feed, .purp-pending {
+  display:flex; align-items:center; gap:9px;
+  font: 500 13px/1.5 Inter,system-ui,sans-serif;
+  color:#dad4ec; overflow-wrap:anywhere;
+}
+.purp-feed {
+  margin-left:10px; padding:5px 10px; border-radius:20px; font-size:11px;
+  letter-spacing:.03em; white-space:nowrap;
+  background:linear-gradient(112deg,#211a32,#171725);
+  box-shadow:inset 0 0 0 1px #ffffff18;
+}
+.purp-feed i, .purp-pending i {
+  display:block; width:7px; height:7px; border-radius:50%;
+  color:#c4a9ff; background:currentColor; box-shadow:0 0 9px currentColor;
+}
+.purp-feed[data-feed="live"] i {color:var(--purp-aqua)}
+.purp-feed[data-feed="stale"] i {color:#ffbc75}
+.purp-pending {min-height:32px; margin-block:4px;}
+.purp-pending > span {display:grid; place-items:center; flex:none; width:22px;height:22px}
+.purp-tools {
+  display:grid; min-width:0; grid-template-columns:minmax(0,1fr);
+  gap:4px; margin-block:6px 12px; width:100%; max-width:46rem;
+}
+.purp-tools summary {cursor:pointer; padding:10px 0; font:500 13px/1.5 system-ui; color:#dfd5f4}
+.purp-tools summary strong {color:var(--purp-fault)}
+.purp-tools summary span {color:var(--purp-aqua)}
+.purp-tools details .purp-receipt + .purp-receipt {margin-top:4px}
+.purp-receipt {container-type:inline-size; min-width:0}
+.purp-tools .purp-receipt .ui-tclc {
+  --ui-tclc-card:var(--purp-panel);
+  --ui-tclc-accent:var(--purp-aqua);
+  --ui-tclc-red:var(--purp-fault);
+  --aui-radius-lg:12px;
+  background:linear-gradient(105deg,#211b30 0%,#171421 60%,#13131c);
+  box-shadow:inset 0 0 0 1px #c8b3f51f;
+  max-width:100%;
+}
+.purp-receipt[data-status="failure"] .ui-tclc {
+  background:linear-gradient(100deg,#2d1c29,#18131f);
+  box-shadow:inset 0 0 0 1px #ff9aa542;
+}
+.purp-tools .ui-tclc__head {padding-inline:12px; gap:9px}
+.purp-tools .ui-tclc__icon {color:#c2a6fa}
+.purp-tools .ui-tclc__name {font-size:12px; color:#eeeafa; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+.purp-tools .ui-tclc__summary {font-size:12px; color:#bcb5cd; min-width:0}
+.purp-tools .ui-tclc__status {color:#c9c4d8}
+.purp-tools .ui-tclc__label {color:#bfb8cc}
+.purp-tools .ui-tclc__error-text {overflow-wrap:anywhere}
+@container (max-width: 425px) {
+  .purp-tools .ui-tclc__main {flex-direction:column; align-items:flex-start; gap:2px; min-width:0; padding-block:9px}
+  .purp-tools .ui-tclc__summary {flex:none; max-width:100%}
+  .purp-tools .ui-tclc__head {gap:6px; padding-inline:10px}
+}
+.purp-toast-stack {
+  position:fixed; z-index:90; bottom:max(20px,env(safe-area-inset-bottom)); right:16px;
+  display:grid; gap:8px; width:min(370px,calc(100vw - 32px)); pointer-events:none;
+}
+.purp-toast {
+  --signal:var(--purp-focus); display:flex; align-items:center; gap:12px;
+  pointer-events:auto; padding:8px 8px 8px 16px; color:#f4f0fa;
+  border-radius:16px; border:1px solid #ffffff20; box-shadow:0 8px 28px #0005;
+  background:radial-gradient(ellipse at left top,#37254c77,transparent 78%),#17151f;
+  font:500 14px/1.45 Inter,system-ui,sans-serif;
+  animation:purp-arrive 350ms var(--purp-rise) both;
+}
+.purp-toast[data-type="error"] {--signal:var(--purp-fault)}
+.purp-toast[data-type="success"] {--signal:var(--purp-aqua)}
+.purp-toast > span:first-child {color:var(--signal);font-weight:bold}
+.purp-toast > span:nth-child(2) {overflow-wrap:anywhere; min-width:0}
+.purp-toast button {
+  margin-left:auto; flex:none; width:40px; height:40px;
+  color:#d3cde2; background:none; border:0; font-size:20px; cursor:pointer; border-radius:12px;
+}
+.purp-toast button:hover {background:#ffffff10}
+.purp-toast[data-closing="true"] {animation:purp-depart 250ms var(--purp-rise) both}
+@keyframes purp-arrive {from {opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes purp-depart {to {opacity:0;transform:translateY(12px) scale(.98)}}
+@media (prefers-reduced-motion:reduce) {
+  .purp-toast, .purp-toast[data-closing], .purp-tools *, .purp-tools *::before,
+  .purp-tools *::after, .cockpit-main :is(.animate-pulse,.animate-bounce,.animate-spin) {
+    animation:none!important; transition:none!important;
+  }
+  .cockpit-main {scroll-behavior:auto!important}
+}

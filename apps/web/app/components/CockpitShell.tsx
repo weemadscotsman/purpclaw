@@ -128,6 +128,7 @@ export function CockpitShell({ children, title = 'One Mission / Many Lenses' }: 
   const pathname = usePathname();
   const alreadyInside = useContext(CockpitShellContext);
   const [data, setData] = useState<MissionData | null>(null);
+  const [feed, setFeed] = useState<'checking' | 'live' | 'stale'>('checking');
   const [uptime, setUptime] = useState<string>('—');
   const [now, setNow] = useState<string>('');
   // Lane 3: rail is a drawer on mobile. Drawer auto-closes on route change.
@@ -157,8 +158,9 @@ export function CockpitShell({ children, title = 'One Mission / Many Lenses' }: 
           }
         } catch { /* services optional */ }
         setData({ ...md, hostTelemetry: host || md.hostTelemetry || null, livePorts });
-      }
-    } catch { /* keep last */ }
+        setFeed('live');
+      } else setFeed('stale');
+    } catch { setFeed('stale'); }
   }, []);
 
   useEffect(() => {
@@ -386,9 +388,8 @@ export function CockpitShell({ children, title = 'One Mission / Many Lenses' }: 
           <Bdg label="MODE"   value="SOVEREIGN"    color="#d946ef" />
           <Bdg label="UPTIME" value={uptime}       color="#a855f7" />
           <Bdg label="UTC"    value={now}          color="#22d3ee" />
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 12px', marginLeft: 8, background: 'rgba(217,70,239,0.10)', border: '1px solid rgba(217,70,239,0.30)', borderRadius: 4 }}>
-            <span style={{ fontSize: 8, letterSpacing: 1.5, color: 'rgba(255,255,255,0.5)', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700 }}>PURPCLAW</span>
-            <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#34d399', boxShadow: '0 0 8px #34d399' }} />
+          <div className="purp-feed" data-feed={feed} role="status" title="Mission data connection">
+            <i aria-hidden="true"/> PURPCLAW · {feed === 'live' ? 'Live' : feed === 'stale' ? 'No update' : 'Connecting'}
           </div>
         </div>
       </header>

@@ -76,7 +76,15 @@ const C = {
   magenta: '\x1b[35m',
 };
 
-function col(color, text) { return color + text + C.reset; }
+function col(color, text) {
+  return process.env.NO_COLOR !== undefined || (!usingBlessed && !process.stdout.isTTY)
+    ? text : color + text + C.reset;
+}
+function sessionState(status) {
+  const label = String(status || 'unknown').replace(/[\u0000-\u001f\u007f]/g, '');
+  const tone = { running: C.cyan, failed: C.red, passed: C.green, blocked: C.yellow, paused: C.yellow, cancelled: C.dim };
+  return col(tone[label] || C.dim, label.padEnd(9));
+}
 
 // ── Data loading ────────────────────────────────────────────────────────────
 
@@ -113,11 +121,7 @@ function renderDashboard() {
     lines.push(col(C.dim, '    (no sessions — run `purpclaw task` to create one)'));
   } else {
     for (const s of sessions.slice(0, 10)) {
-      const statusCol = s.status === 'running' ? C.green
-        : s.status === 'failed' ? C.red
-        : s.status === 'passed' ? C.cyan
-        : C.dim;
-      lines.push('  ' + col(statusCol, '\u25cf') + ' ' + col(C.white, (s.id || '?').slice(0, 20))
+      lines.push('  ' + sessionState(s.status) + ' ' + col(C.white, (s.id || '?').slice(0, 20))
         + '  ' + col(C.dim, (s.goal || '').slice(0, 50)));
     }
     if (sessions.length > 10) lines.push(col(C.dim, '  ... and ' + (sessions.length - 10) + ' more'));
@@ -154,9 +158,8 @@ function renderTaskList() {
     lines.push(col(C.dim, '  ' + '─'.repeat(70)));
     for (const s of sessions) {
       const sel = (selectedTask && selectedTask.id === s.id) ? col(C.yellow, '> ') : '  ';
-      const statusCol = s.status === 'running' ? C.green : s.status === 'failed' ? C.red : C.dim;
       lines.push(sel + col(C.white, (s.id || '?').slice(0, 18).padEnd(18))
-        + ' ' + col(statusCol, (s.status || 'unknown').padEnd(8))
+        + ' ' + sessionState(s.status)
         + ' ' + col(C.dim, (s.goal || '').slice(0, 40)));
     }
   }
@@ -172,7 +175,7 @@ function renderTaskView() {
   lines.push(col(C.bold + C.cyan, '  TASK — ' + (selectedTask.id || '?').slice(0, 20)));
   lines.push(col(C.dim, '  ─────────────────────────────────────────────────────────────'));
   lines.push('');
-  lines.push(col(C.bold, '  Status: ') + col(C.white, selectedTask.status || 'unknown'));
+  lines.push(col(C.bold, '  Status: ') + sessionState(selectedTask.status));
   lines.push(col(C.bold, '  Goal:   ') + col(C.white, selectedTask.goal || ''));
   lines.push(col(C.bold, '  Created:') + col(C.dim, selectedTask.createdAt || ''));
   lines.push(col(C.bold, '  Parent:  ') + col(C.dim, selectedTask.parentSessionId || '(root)'));

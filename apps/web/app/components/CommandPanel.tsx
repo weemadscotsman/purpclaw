@@ -3,7 +3,9 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import type { MissionData } from '../hooks/useMissionData';
 import { ComposerInput } from './composer';
-import ToolCallBadge from './ToolCallBadge';
+import { receiptStream, type ToolReceipt } from '../lib/tool-receipts';
+import { ToolStrip } from './ToolCallBadge';
+import { PendingReply } from './PendingReply';
 import { ExecutionCapsule } from './ExecutionCapsule';
 import { LiveReplyContent } from './LiveReply';
 
@@ -289,7 +291,6 @@ export function MochiNarrator({ data, onNarratorReady }: { data: MissionData; on
     if (onNarratorReady) onNarratorReady(push);
   }, [onNarratorReady, push]);
 
-
   const refreshMochi = useCallback(async () => {
     try {
       const res = await fetch('/api/mochi', { cache: 'no-store' });
@@ -524,7 +525,7 @@ type MemoryMode = 'off' | 'session' | 'project' | 'persistent';
 type ComposerSpeed = 'fast' | 'balanced' | 'deep';
 type IntelligenceLevel = 'low' | 'medium' | 'high' | 'extreme';
 type ProviderId = 'auto' | 'openai' | 'claude' | 'gemini' | 'deepseek' | 'kimi' | 'qwen' | 'local';
-type WorkspaceId = 'dreamforge' | 'omnicode' | 'gotham' | 'purpclaw' | 'current' | 'custom';
+type WorkspaceId = import('./composer/types').WorkspaceId;
 type AgentId = 'planner' | 'researcher' | 'builder' | 'security' | 'designer' | 'video' | 'audio' | 'custom';
 type OperatorContext = {
   composerMode: ComposerMode;
@@ -575,7 +576,7 @@ interface Msg {
   planStepResults?: { step: PlanStep; ok: boolean; summary: string }[];
   // Tool calls performed by the agent while producing this reply.
   // Rendered as animated ToolCallBadges in the chat bubble.
-  toolCalls?: { tool: string; args?: any; status: 'running' | 'success' | 'failure'; result?: string; error?: string; durationMs?: number }[];
+  toolCalls?: ToolReceipt[];
   // Execution trace — from the done event
   runId?: string | null;
   traceStats?: {
@@ -672,6 +673,7 @@ const WORKSPACES: { id: WorkspaceId; label: string }[] = [
   { id: 'omnicode', label: 'OmniCode' },
   { id: 'gotham', label: 'Gotham' },
   { id: 'purpclaw', label: 'PURPCLAW' },
+  { id: 'openclaw', label: 'OpenClaw' },
   { id: 'current', label: 'Current Folder' },
   { id: 'custom', label: 'Custom Project' },
 ];
@@ -1114,6 +1116,7 @@ export function CommandPanel({ data }: { data: MissionData }) {
   const [launcherOpen, setLauncherOpen] = useState(false);
   // STEER / QUEUE / REPLACE — derived from active turn state
   const [sendMode, setSendMode] = useState<'SEND' | 'STEER' | 'QUEUE' | 'REPLACE'>('SEND');
+
   // Sync sendMode: when active turn ends → reset to SEND automatically
   useEffect(() => {
     const at = (data as any)?.activeTurn;
@@ -1121,6 +1124,7 @@ export function CommandPanel({ data }: { data: MissionData }) {
       setSendMode('SEND');
     }
   }, [(data as any)?.activeTurn?.active, sendMode, data]);
+
   // Group chat model selector — up to 6 models + the user
   // Default to 3 fastest models
   const [selectedModels, setSelectedModels] = useState<string[]>(FREE_MODELS.filter(m => m.fast).slice(0, 3).map(m => m.id));
@@ -1661,6 +1665,9 @@ export function CommandPanel({ data }: { data: MissionData }) {
     }
     let fullReply = '';
     let model = '';
+    const receipts = receiptStream();
+    let ended = false;
+    try {
     await streamReadSSE(res, (ev, data) => {
       if (ev === 'phase') {
         if (data.phase === 'thinking')   updateMsg(msgId, { meta: '🧠 thinking…' });
@@ -1673,25 +1680,11 @@ export function CommandPanel({ data }: { data: MissionData }) {
         // the closing </think> can still be matched as more tokens arrive.
         const shown = visibleText(fullReply);
         updateMsg(msgId, { content: shown, meta: shown ? `streaming · ${model}` : '🧠 thinking…', pending: true });
-      } else if (ev === 'tool-call') {
-        // Animate a new tool badge in
-        const tc = {
-          tool: data.tool,
-          args: data.args,
-          status: 'running' as const,
-        };
-        const existing = (messages.find(m => m.id === msgId)?.toolCalls) || [];
-        updateMsg(msgId, { toolCalls: [...existing, tc] });
-      } else if (ev === 'tool-result') {
-        // Mark the last running call as success/failure
-        const current = messages.find(m => m.id === msgId)?.toolCalls || [];
-        const updated = current.map((c, i) => i === current.length - 1
-          ? { ...c, status: data.ok ? 'success' as const : 'failure' as const, result: data.content, error: data.error, durationMs: data.durationMs }
-          : c);
-        updateMsg(msgId, { toolCalls: updated });
+      } else if (ev === 'tool-call' || ev === 'tool-result') {
+        updateMsg(msgId, { toolCalls: receipts.push(ev, data) });
       } else if (ev === 'done') {
         const reply = (data && data.reply) || fullReply;
-        const toolCalls = (data && data.tool_calls) || [];
+        const toolCalls = receipts.finish(data?.tool_calls);
         const hasUsage = data?.totalTokens > 0;
         const usage = hasUsage ? {
           totalTokens: data.totalTokens,
@@ -1705,23 +1698,21 @@ export function CommandPanel({ data }: { data: MissionData }) {
           model: (data && data.model) || model || 'Quill',
           meta: [data?.providerStatus, data?.model].filter(Boolean).join(' · '),
           pending: false,
-          toolCalls: toolCalls.length > 0
-            ? toolCalls.map((tc: any) => ({
-                tool: tc.tool,
-                args: tc.args,
-                status: 'success' as const,
-                result: tc.content,
-              }))
-            : undefined,
+          toolCalls,
           // Execution trace — enables the collapsible ExecutionCapsule below the message
           runId: data?.runId || null,
           traceStats: data?.traceStats || null,
           usage,
         });
+        ended = true;
       } else if (ev === 'error') {
-        updateMsg(msgId, { content: 'error: ' + (data?.error || 'unknown'), meta: 'stream error', pending: false });
+        updateMsg(msgId, { content: visibleText(fullReply) || 'error: ' + (data?.error || 'unknown'), meta: 'stream error', pending: false, toolCalls: receipts.finish() });
+        ended = true;
       }
     });
+    } finally {
+      if (!ended) updateMsg(msgId, { pending: false, meta: 'Stream interrupted', toolCalls: receipts.finish() });
+    }
   }, [updateMsg, streamReadSSE]);
 
   const executePlan = useCallback(async (msgId: string, steps: PlanStep[]) => {
@@ -2306,30 +2297,9 @@ export function CommandPanel({ data }: { data: MissionData }) {
                       </div>
                     )}
 
-                    {/* Tool calls — animated badges for every tool/function the
-                        agent invoked while producing this reply. Each badge
-                        runs its shine + pulse animation while 'running',
-                        then settles green (success) or red (failure). */}
-                    {msg.toolCalls && msg.toolCalls.length > 0 && (
-                      <div className="mb-2 flex flex-wrap gap-1.5" data-tool-strip>
-                        {msg.toolCalls.map((tc, i) => (
-                          <ToolCallBadge
-                            key={i}
-                            tool={tc.tool}
-                            args={tc.args}
-                            status={tc.status}
-                            result={tc.result}
-                            error={tc.error}
-                            durationMs={tc.durationMs}
-                          />
-                        ))}
-                      </div>
-                    )}
+                    {msg.toolCalls && msg.toolCalls.length > 0 && <ToolStrip calls={msg.toolCalls} />}
                     {msg.pending ? (
-                      <div className="flex items-center gap-2">
-                        {[0,1,2].map(i => <span key={i} className={`w-1.5 h-1.5 rounded-full ${c.dot} animate-bounce`} style={{ animationDelay: `${i*140}ms` }} />)}
-                        <span className="text-[10px] font-mono text-white/35">{msg.content}</span>
-                      </div>
+                      <PendingReply text={msg.content} working={!!msg.toolCalls?.some(t => t.status === 'running')} />
                     ) : (
                       /* Live Reply v1 — renders the structured payload below the
                          prose when the message carries one. Messages without a
@@ -2431,7 +2401,6 @@ export function CommandPanel({ data }: { data: MissionData }) {
                       <ExecutionCapsule
                         runId={msg.runId}
                         inlineStats={msg.traceStats}
-                        status={msg.pending ? undefined : (msg.toolCalls ? 'SUCCESS' : undefined)}
                         model={msg.model}
                       />
                     </div>

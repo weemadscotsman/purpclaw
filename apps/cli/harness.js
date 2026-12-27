@@ -110,7 +110,13 @@ Available harnesses: ${availableHarnesses().map(h => `${h.name}:${h.available?'â
   result.durationMs = Date.now() - start;
 
   // Print result
-  console.log('\n' + renderResultLine(result));
+  const summary = renderResultLine(result);
+  if (process.stdout.isTTY && process.env.NO_COLOR === undefined) {
+    const hue = { passed: 92, failed: 91, blocked: 93, partial: 93 }[result.status] || 37;
+    console.log('\n' + '\x1b[1;' + hue + 'm' + String(result.status || 'unknown').toUpperCase() + '\x1b[0m  ' + summary);
+  } else {
+    console.log('\n' + summary);
+  }
   if (result.errors && result.errors.length > 0) {
     console.log('\nErrors:');
     for (const e of result.errors) {
